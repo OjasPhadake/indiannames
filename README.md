@@ -8,6 +8,8 @@ A religion × gender × region name bank for India, built from real 2017 elector
 
 **Interactive visualizer:** a local Streamlit app for exploring `name_bank_expanded.csv` — filter by religion/gender/region/real-frequency range/classifier confidence, search a name and see its real count directly, inspect where the classifier disagrees with the assigned label, and export any filtered slice. See [Visualizer](#visualizer) below.
 
+**[`NAME_AUDIT.md`](NAME_AUDIT.md)** — every one of the 752 names in Ojas's original hand-typed list, checked one by one against real electoral-roll data: included, moved, or excluded, with the exact reason (real rank, real gender/region split, or the specific `DECISIONS.md` entry) for each. Regenerate with `python src/generate_name_audit.py` after any pipeline change.
+
 ---
 
 ## Why this exists
