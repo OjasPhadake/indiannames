@@ -1,4 +1,5 @@
 .venv/
+.venv-app/
 .venv-chaturvedi/
 .venv-chaturvedi-lr/
 __pycache__/

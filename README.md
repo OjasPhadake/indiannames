@@ -6,6 +6,8 @@ A religion × gender × region name bank for India, built from real 2017 elector
 
 **Paper:** [`docs/paper/paper.pdf`](docs/paper/paper.pdf) — a full write-up of the methodology, results, rejected alternative approaches, and limitations described below, in research-paper form. Source: [`docs/paper/paper.tex`](docs/paper/paper.tex) / [`docs/paper/references.bib`](docs/paper/references.bib); rebuild with `pdflatex paper.tex && bibtex paper && pdflatex paper.tex && pdflatex paper.tex` from `docs/paper/`.
 
+**Interactive visualizer:** a local Streamlit app for exploring `name_bank_expanded.csv` — filter by religion/gender/region/real-frequency range/classifier confidence, search a name and see its real count directly, inspect where the classifier disagrees with the assigned label, and export any filtered slice. See [Visualizer](#visualizer) below.
+
 ---
 
 ## Why this exists
@@ -40,6 +42,10 @@ Every count is a real person-count from the source electoral rolls, not a model 
 ```
 docs/
   PLAN.md                         Original 7-phase research plan
+  paper/                          LaTeX research paper (paper.tex, references.bib, paper.pdf)
+app/
+  visualizer.py                   Streamlit app for exploring name_bank_expanded.csv interactively
+  requirements.txt                streamlit + plotly + pandas (kept separate from the main pipeline's deps)
 data/
   mappings/
     state_region_mapping.csv       State -> {North,East,South,West} fold
@@ -100,6 +106,26 @@ Every classification is either a real electoral-roll frequency measurement or a 
 - **Caste is held constant** within the Hindu cell (upper-caste baseline, following Thorat & Attewell 2007 / Banerjee et al. 2009) — caste-based discrimination is a separate axis this study does not vary.
 - **Single-year, single-source frequency snapshot** (2017 electoral rolls) — name popularity shifts over time and this bank reflects one cross-section.
 - **Northeast and central Hindi-belt states are folded** into East and North respectively for regional aggregation (`DECISIONS.md` #1) — a coarser regional signal than state-level would give.
+
+## Visualizer
+
+A local Streamlit app for exploring `name_bank_expanded.csv` interactively — useful for demoing the corpus or auditing it by eye, without opening a spreadsheet. Every number it shows is read directly from the CSV; the app does no selection or ranking of its own.
+
+```bash
+python3 -m venv .venv-app
+source .venv-app/bin/activate
+pip install -r app/requirements.txt
+streamlit run app/visualizer.py
+```
+
+Opens at `http://localhost:8501`. Features:
+
+- **Filter** by religion, gender, region, a real-frequency range (linear or log scale), classifier confidence range, agreement with the assigned label, and how many independent hand-list sources back a name.
+- **Search** any name and see its real electoral-roll count, religion, region, and classifier cross-check directly.
+- **Overview** tab — bar charts of first names by religion/gender and surnames by religion/region, plus a jittered strip plot showing every name's real frequency by religion.
+- **Frequency distribution** tab — box plots and a log-scale histogram per religion, plus a live summary-statistics table (count/min/median/mean/max) that updates with your filters.
+- **Classifier confidence** tab — a confidence-vs-frequency scatter colored by whether the classifier agrees with the assigned religion, with a one-click table of every disagreement for auditing.
+- **Data table** tab — the full filtered selection, sortable, with a CSV export button.
 
 ## Setup
 
