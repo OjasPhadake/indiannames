@@ -226,7 +226,6 @@ helen
 horo
 humaira
 hundal
-husan
 idicula
 imran
 inderjit
@@ -285,7 +284,6 @@ khaira
 khalsa
 khanna
 kharshiing
-khatoon
 khilji
 khoja
 khongwir
@@ -502,7 +500,6 @@ shaikh
 shaista
 shalini
 shazia
-sheik
 sheikh
 shergill
 sherin

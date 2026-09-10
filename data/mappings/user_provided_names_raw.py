@@ -138,6 +138,11 @@ REGION_SURNAME_MAP = {
         "Sharma", "Gupta", "Singh", "Yadav", "Tiwari", "Mishra",
         "Pandey", "Tripathi", "Srivastava", "Verma", "Agarwal",
         "Jaiswal", "Chauhan", "Saxena", "Bhardwaj", "Bhatt",
+        "Chaudhary",  # 2026-09-10: originally moved to Hindu_East, but the
+        # Bihar->North region change (DECISIONS.md #14) flipped its real
+        # concentration -- it's now 91% North (the big count was Bihari
+        # Tharu/Koeri/Kurmi Chaudharys, not Bengali). Classifier Hindu
+        # 99.99%. Filed North to keep it in the corpus as a Hindu name.
     ],
     # Hindu_South: 2026-09-10, Ojas's manual QA pass. The pan-Indian
     # upper-caste surnames that used to fill positions 13-25 here
@@ -165,7 +170,7 @@ REGION_SURNAME_MAP = {
         "Desai", "Patil", "Shah", "Mehta", "Joshi",
         "Kulkarni", "Pawar", "Chavan", "Jadhav", "Bhosale",
         "Vyas", "Trivedi", "Parikh", "Modi", "Bhatt",
-        "Shetty",
+        "Shetty", "Patel",  # Patel/Joshi/Desai pulled out of the pan-Indian marker list 2026-09-10 and pinned to West only (Ojas's call -- real data: Patel West 41%, Joshi West 55%, Desai West 82%). See DECISIONS.md #14.
         "Shinde", "Rathod", "More", "Kadam", "Deshmukh",
         "Thorat", "Mhatre", "Rane", "Parab", "Deshpande",
         "Ghorpade", "Nimbalkar", "Vaghela", "Mane", "Salunkhe",
@@ -180,7 +185,10 @@ REGION_SURNAME_MAP = {
         "Bose", "Mukherjee", "Bhattacharya", "Saha", "Ghosh",
         "Pal", "Mitra", "Chakraborty", "Biswas",
         "Sikder",  # moved here from Muslim_Northeast -- Sikdar/Sikder is a real Hindu Bengali surname too, per Ojas's call. Note: real regional data actually shows this name 78% concentrated in South, not East/Bengal -- likely a spelling collision with an unrelated Southern name, kept as Hindu_East on cultural-knowledge grounds despite that. See DECISIONS.md #7.
-        "Chaudhary",  # 2026-09-10: removed from Muslim_North + Muslim_East, moved here. Real: East 889k / North 325k; classifier Hindu 99.99%. "Chaudhary" is a landholder title used across communities but skews Hindu by modern numbers. Ojas's call: Hindu_East only. See DECISIONS.md #13.
+        # 2026-09-10: moved from Muslim_East -- shared Hindu/Muslim Bengali
+        # title surnames, classifier calls them Hindu; Ojas's call. See #14.
+        "Mondal", "Pramanik", "Munshi", "Sardar", "Talukdar",
+        "Bhuiyan", "Sarkar", "Halder",
     ],
     "Hindu_Northeast": [
         "Saikia", "Borah", "Gogoi", "Dutta", "Baruah",
@@ -246,10 +254,13 @@ REGION_SURNAME_MAP = {
     # 2026-09-10: "Ahmed" removed (duplicate of marker-list "Ahmad").
     # "Chaudhary" removed -- moved to Hindu_East (Ojas's call).
     # See DECISIONS.md #13.
+    # 2026-09-10: Mondal, Pramanik, Munshi, Sardar, Talukdar, Bhuiyan,
+    # Sarkar, Halder removed -- moved to Hindu_East. These are shared
+    # Hindu/Muslim Bengali title/occupational surnames (the classifier
+    # calls them Hindu 82-98%); Ojas's call was Hindu, not a Muslim
+    # marker. See DECISIONS.md #14.
     "Muslim_East": [
-        "Mondal", "Molla", "Sheikh", "Pramanik", "Munshi",
-        "Sardar", "Talukdar", "Miah", "Mazumder", "Bhuiyan",
-        "Sarkar", "Fakir", "Halder",
+        "Molla", "Sheikh", "Miah", "Mazumder", "Fakir",
         "Ansari", "Momin", "Yaqub",
     ],
     # 2026-09-10: "Choudhury" removed -- Ojas's call was to take it out of
@@ -295,6 +306,7 @@ REGION_SURNAME_MAP = {
         "Eapen", "Pothen", "Alexander", "Yohannan", "Skariah",
         "Mathan", "Kuriakose", "Thottathil", "Kutty", "Mani",
         "Punnoose", "Ittoop", "Wilson",  # Wilson was moved from Christian_North -- real data is 91% South, not North. See DECISIONS.md #7. "Samuel" removed 2026-09-10 (Ojas): it is also a Christian_Male first name, and the first-name/surname collision is confusing for the swap study. See DECISIONS.md #13.
+        "Elias", "Yohanan",  # moved here from Christian_North 2026-09-10 -- real data South 52-73%. "Yohanan" is the same name as "Yohannan" above, kept as a spelling variant. See DECISIONS.md #14.
     ],
     "Christian_West": [
         "D'Souza", "Fernandes", "Rodrigues", "Lobo", "Pereira",
@@ -340,8 +352,11 @@ REGION_SURNAME_MAP = {
     # Messiah) and "Massey" (anglicized), plus the anglicized Biblical
     # names. This is honestly the weakest cell in the corpus and is kept
     # deliberately small. See DECISIONS.md #13.
+    # 2026-09-10: Yohanan and Elias moved to Christian_South -- real data
+    # is South 52-73%, not North. Leaves Masih/Massey/Isaac as the only
+    # genuinely North-distinctive Christian surnames. See DECISIONS.md #14.
     "Christian_North": [
-        "Masih", "Massey", "Yohanan", "Elias", "Isaac",
+        "Masih", "Massey", "Isaac",
     ],
     "Christian_East": [
         "Tirkey", "Toppo", "Kerketta", "Kujur", "Minj",

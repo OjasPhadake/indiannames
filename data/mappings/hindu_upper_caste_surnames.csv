@@ -10,7 +10,6 @@ chopra,North Hindi-belt Khatri
 mehta,North/West Bania/Brahmin
 malhotra,North Hindi-belt Khatri
 khanna,North Hindi-belt Khatri
-joshi,North/West Brahmin
 trivedi,North/West Brahmin
 mishra,North Hindi-belt Brahmin
 pandey,North Hindi-belt Brahmin
@@ -27,8 +26,6 @@ mukherjee,East Bengali Brahmin
 banerjee,East Bengali Brahmin
 chatterjee,East Bengali Brahmin
 bhattacharya,East Bengali Brahmin
-patel,West Gujarati dominant caste (Thorat & Attewell / Banerjee et al. baseline)
-desai,West Gujarati dominant caste
 shah,West Gujarati Bania/Jain -- deliberately kept off the Muslim marker list despite some overlap in usage elsewhere in India
 iyer,South Tamil Brahmin
 iyengar,South Tamil Brahmin
