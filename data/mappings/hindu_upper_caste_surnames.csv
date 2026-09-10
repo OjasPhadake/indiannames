@@ -7,7 +7,6 @@ aggarwal,North Hindi-belt Baniya
 bhalla,North Hindi-belt Khatri
 kapoor,North Hindi-belt Khatri
 chopra,North Hindi-belt Khatri
-mehta,North/West Bania/Brahmin
 malhotra,North Hindi-belt Khatri
 khanna,North Hindi-belt Khatri
 trivedi,North/West Brahmin
@@ -29,7 +28,6 @@ bhattacharya,East Bengali Brahmin
 shah,West Gujarati Bania/Jain -- deliberately kept off the Muslim marker list despite some overlap in usage elsewhere in India
 iyer,South Tamil Brahmin
 iyengar,South Tamil Brahmin
-rao,South Telugu/Kannada dominant caste
 reddy,South Telugu dominant caste
 nair,South Kerala dominant caste
 menon,South Kerala dominant caste

@@ -138,6 +138,7 @@ REGION_SURNAME_MAP = {
         "Sharma", "Gupta", "Singh", "Yadav", "Tiwari", "Mishra",
         "Pandey", "Tripathi", "Srivastava", "Verma", "Agarwal",
         "Jaiswal", "Chauhan", "Saxena", "Bhardwaj", "Bhatt",
+        "Mehta",  # 2026-09-10: pulled out of the pan-Indian marker list (Ojas: "remove mehta from hindu_east"); pinned to North (54% real) + West (in the West list already). See DECISIONS.md #14.
         "Chaudhary",  # 2026-09-10: originally moved to Hindu_East, but the
         # Bihar->North region change (DECISIONS.md #14) flipped its real
         # concentration -- it's now 91% North (the big count was Bihari
@@ -239,7 +240,7 @@ REGION_SURNAME_MAP = {
         "Khoja", "Memon", "Vora", "Ghadiyali", "Attarwala",
         "Bagasrawala", "Kapadia", "Surtee", "Amreliwala", "Dholkawala",
         "Contractor", "Petiwala", "Rajkotwala", "Kazi",
-        "Shaikh", "Jafri", "Pasha", "Ansari", "Nazir",
+        "Shaikh", "Jafri", "Ansari", "Nazir",  # "Pasha" dropped 2026-09-10 (Ojas): zero real records under that exact spelling in the electoral rolls. See DECISIONS.md #14.
     ],
     # Yaqub added 2026-09-06 -- moved here from Christian_North, see note
     # there. Momin added here too -- also independently on

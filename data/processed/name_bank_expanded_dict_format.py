@@ -102,8 +102,8 @@ REGION_SURNAME_MAP = {
         "Das", "Ghosh", "Pal", "Barman", "Saha",
         "Pramanik", "Mishra", "Sardar", "Dutta", "Mahanta",
         "Sen", "Deb", "Sinha", "Mitra", "Bhuiyan",
-        "Rao", "Bose", "Agarwal", "Mehta", "Talukdar",
-        "Sarkar", "Bhattacharya", "Roy", "Chatterjee", "Biswas",
+        "Bose", "Agarwal", "Talukdar", "Sarkar", "Bhattacharya",
+        "Roy", "Chatterjee", "Biswas", "Mukherjee", "Munshi",
     ],
     "Hindu_South": [  # n=25
         "Krishnan", "Reddy", "Nair", "Narayanan", "Natarajan",
@@ -140,11 +140,11 @@ REGION_SURNAME_MAP = {
         "Thangal", "Baig", "Kunhali", "Daniyal", "Sait",
         "Beary", "Rowther", "Musaliar", "Marakkayar", "Lebbai",
     ],
-    "Muslim_West": [  # n=19
+    "Muslim_West": [  # n=18
         "Khan", "Pathan", "Ansari", "Ismail", "Ibrahim",
         "Yusuf", "Usman", "Kazi", "Nazir", "Rehman",
-        "Ghani", "Kapadia", "Jafri", "Vora", "Pasha",
-        "Khoja", "Memon", "Warsi", "Ghadiyali",
+        "Ghani", "Kapadia", "Jafri", "Vora", "Khoja",
+        "Memon", "Warsi", "Ghadiyali",
     ],
     "Christian_North": [  # n=3
         "Isaac", "Masih", "Massey",

@@ -437,7 +437,6 @@ ghani,last,,Muslim,West,6172.0,marker_list,Hindu,0.9932746701957642,False
 kapadia,last,,Muslim,West,1422.0,ojas_list,Hindu,0.9848476877624792,False
 jafri,last,,Muslim,West,1242.0,ojas_list,Muslim,0.984922324698012,False
 vora,last,,Muslim,West,1198.0,ojas_list,Hindu,0.7919067585104775,False
-pasha,last,,Muslim,West,960.0,ojas_list,Hindu,0.7046711157547592,False
 khoja,last,,Muslim,West,921.0,ojas_list,Muslim,0.5324018585493617,False
 memon,last,,Muslim,West,904.0,ojas_list,Hindu,0.5767022600654864,False
 warsi,last,,Muslim,West,636.0,ojas_list;marker_list,Hindu,0.9848134775134094,False
@@ -455,7 +454,7 @@ shah,last,,Hindu,North,330575.0,ojas_list;marker_list,Muslim,0.8572710863637657,
 sinha,last,,Hindu,North,269200.0,marker_list,Hindu,0.8632109882567415,False
 jaiswal,last,,Hindu,North,177388.0,ojas_list,Hindu,0.9600258600042724,False
 tripathi,last,,Hindu,North,153646.0,ojas_list,Hindu,0.9903207502822616,False
-mehta,last,,Hindu,North,143735.0,ojas_list;marker_list,Jain,0.9057794673162638,False
+mehta,last,,Hindu,North,143735.0,ojas_list,Jain,0.9057794673162638,False
 saxena,last,,Hindu,North,122688.0,ojas_list;marker_list,Hindu,0.8659635834398481,False
 kapoor,last,,Hindu,North,90047.0,marker_list,Hindu,0.932751471193348,False
 dwivedi,last,,Hindu,North,68530.0,marker_list,Hindu,0.9933891053554432,False
@@ -482,16 +481,16 @@ deb,last,,Hindu,East,144021.0,ojas_list,Hindu,0.9817432756118754,False
 sinha,last,,Hindu,East,129677.0,marker_list,Hindu,0.8632109882567415,False
 mitra,last,,Hindu,East,108328.0,ojas_list,Hindu,0.9649427441507956,False
 bhuiyan,last,,Hindu,East,92092.0,ojas_list,Hindu,0.9834555696919854,False
-rao,last,,Hindu,East,55912.0,ojas_list;marker_list,Hindu,0.9026693817948622,False
 bose,last,,Hindu,East,53554.0,ojas_list,Christian,0.9990349004721476,False
 agarwal,last,,Hindu,East,46460.0,ojas_list;marker_list,Hindu,0.9951683161690884,False
-mehta,last,,Hindu,East,45868.0,ojas_list;marker_list,Jain,0.9057794673162638,False
 talukdar,last,,Hindu,East,45697.0,ojas_list,Hindu,0.919206047289292,False
 sarkar,last,,Hindu,East,33143.0,ojas_list,Hindu,0.905588892339055,False
 bhattacharya,last,,Hindu,East,23675.0,ojas_list;marker_list,Hindu,0.9931248999252956,False
 roy,last,,Hindu,East,22693.0,ojas_list,Christian,0.8123433047288263,False
 chatterjee,last,,Hindu,East,22106.0,ojas_list;marker_list,Hindu,0.9919309250669054,False
 biswas,last,,Hindu,East,19910.0,ojas_list,Hindu,0.9920782594875124,False
+mukherjee,last,,Hindu,East,18237.0,ojas_list;marker_list,Hindu,0.9951432074945462,False
+munshi,last,,Hindu,East,17948.0,ojas_list,Hindu,0.8245468353716567,False
 krishnan,last,,Hindu,South,591010.0,ojas_list,Hindu,0.974885191905487,False
 reddy,last,,Hindu,South,572332.0,ojas_list;marker_list,Hindu,0.9997389930924542,False
 nair,last,,Hindu,South,485512.0,ojas_list;marker_list,Hindu,0.999547809919515,False
@@ -500,7 +499,7 @@ natarajan,last,,Hindu,South,262268.0,ojas_list,Hindu,0.999381878051284,False
 srinivasan,last,,Hindu,South,256257.0,ojas_list,Hindu,0.9636600252534786,False
 pillai,last,,Hindu,South,251250.0,ojas_list,Hindu,0.992851531832054,False
 raju,last,,Hindu,South,222965.0,ojas_list,Hindu,0.8226970322008011,False
-rao,last,,Hindu,South,217943.0,ojas_list;marker_list,Hindu,0.9026693817948622,False
+rao,last,,Hindu,South,217943.0,ojas_list,Hindu,0.9026693817948622,False
 sundaram,last,,Hindu,South,137814.0,ojas_list,Hindu,0.9059454116193918,False
 naidu,last,,Hindu,South,60126.0,ojas_list,Hindu,0.9912662376477978,False
 nayudu,last,,Hindu,South,32668.0,ojas_list,Hindu,0.8915099577066243,False
@@ -539,7 +538,7 @@ parab,last,,Hindu,West,86572.0,ojas_list,Hindu,0.9539625156037086,False
 kulkarni,last,,Hindu,West,83647.0,ojas_list,Hindu,0.8530087911094943,False
 deshpande,last,,Hindu,West,79057.0,ojas_list,Hindu,0.8680842603664538,False
 shetty,last,,Hindu,West,77639.0,ojas_list,Hindu,0.972073903175346,False
-mehta,last,,Hindu,West,76370.0,ojas_list;marker_list,Jain,0.9057794673162638,False
+mehta,last,,Hindu,West,76370.0,ojas_list,Jain,0.9057794673162638,False
 ghorpade,last,,Hindu,West,48850.0,ojas_list,Hindu,0.995396051540912,False
 shirke,last,,Hindu,West,45317.0,ojas_list,Hindu,0.7640622693108682,False
 isaac,last,,Christian,North,9660.0,ojas_list,Christian,0.831471717560254,False

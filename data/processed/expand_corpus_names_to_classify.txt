@@ -406,7 +406,6 @@ paramjit
 pariat
 parikh
 parminder
-pasha
 pawar
 pereira
 petiwala
