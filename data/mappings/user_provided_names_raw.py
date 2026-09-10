@@ -98,15 +98,20 @@ FIRST_NAME_BANK = {
     # Anita and Nisha removed 2026-09-06 -- both were also claimed by this
     # project's own Hindu marker list; Ojas's call was to keep them Hindu,
     # not Christian. See DECISIONS.md #9.
+    # Preethi, Bindu, Seema, Beena, Sonia, Reena removed 2026-09-10 --
+    # Ojas's call: not distinctively Christian, all pan-Indian/Hindu-leaning
+    # (classifier: Bindu Hindu 99%, Reena Hindu 96%, Sonia Hindu 82%,
+    # Beena Hindu 73%, Preethi Hindu 71%, Seema Muslim 65%). Continues the
+    # Anita/Nisha cleanup. See DECISIONS.md #13.
     "Christian_Female": [
-        "Mary", "Flory", "Sonia", "Preethi",  # was "Rosario" -- real electoral-roll data is 93% male for Rosario; Flory is 99% female, classifier-confirmed Christian. See DECISIONS.md #7.
-        "Lissy", "Sheena", "Bindu", "Teresa",
-        "Clara", "Joanna", "Seema", "Shiny", "Cynthia",
+        "Mary", "Flory",  # was "Rosario" -- real electoral-roll data is 93% male for Rosario; Flory is 99% female, classifier-confirmed Christian. See DECISIONS.md #7.
+        "Lissy", "Sheena", "Teresa",
+        "Clara", "Joanna", "Shiny", "Cynthia",
         "Elizabeth", "Grace", "Jennifer", "Rebecca", "Rachel",
         "Sophia", "Angela", "Monica", "Gloria", "Helen",
         "Esther", "Ruth", "Ann", "Lydia", "Melanie",
         "Susan", "Tessy", "Alphonsa", "Rincy", "Merlin",
-        "Reena", "Sherin", "Anila", "Beena", "Jessy",
+        "Sherin", "Anila", "Jessy",
         "Annie", "Celine", "Diana", "Irene", "Roseline",
     ],
     "Christian_Male": [
@@ -134,16 +139,37 @@ REGION_SURNAME_MAP = {
         "Pandey", "Tripathi", "Srivastava", "Verma", "Agarwal",
         "Jaiswal", "Chauhan", "Saxena", "Bhardwaj", "Bhatt",
     ],
+    # Hindu_South: 2026-09-10, Ojas's manual QA pass. The pan-Indian
+    # upper-caste surnames that used to fill positions 13-25 here
+    # (Sharma, Gupta, Tiwari, Mishra, Pandey, Mehta, Agarwal, Sinha,
+    # Joshi, Shah -- 0-3% real presence in the South) are now removed by
+    # the regional-concentration gate in expand_corpus.py (DECISIONS.md
+    # #12). The distinctively-Southern surnames below were vetted by Ojas
+    # against real regional concentration + classifier agreement before
+    # being added. See DECISIONS.md #13.
     "Hindu_South": [
         "Iyer", "Nair", "Pillai", "Rao", "Reddy",
         "Subramanian", "Narayanan", "Srinivasan", "Menon", "Gowda",
-        "Acharya", "Hegde", "Shetty", "Krishnan", "Naidu",  # was "Prasad" -- not distinctively South at all: 70% concentrated in North India in real data (it's a generic pan-Indian Hindu name). Krishnan is genuinely Tamil/South-distinctive, classifier-confirmed Hindu (97%). See DECISIONS.md #7.
+        "Acharya", "Hegde", "Shetty", "Krishnan", "Naidu",
+        "Raju", "Natarajan", "Sundaram", "Achari", "Nayudu",
+        "Sethuraman", "Unni", "Nambiar", "Panicker", "Balasubramaniam",
+        "Kurup", "Murthy", "Namboothiri", "Krishnamurthy", "Warrier",
+        "Setty",
     ],
+    # Hindu_West: same 2026-09-10 QA pass. Maharashtrian/Gujarati
+    # surnames below vetted by Ojas (real West concentration + classifier
+    # Hindu). Mane/Salunkhe/Shirke kept despite softer classifier scores
+    # (55/67/76% Hindu) -- all are unambiguous real Maratha clan names,
+    # 92-100% West-concentrated. See DECISIONS.md #13.
     "Hindu_West": [
         "Desai", "Patil", "Shah", "Mehta", "Joshi",
         "Kulkarni", "Pawar", "Chavan", "Jadhav", "Bhosale",
         "Vyas", "Trivedi", "Parikh", "Modi", "Bhatt",
         "Shetty",
+        "Shinde", "Rathod", "More", "Kadam", "Deshmukh",
+        "Thorat", "Mhatre", "Rane", "Parab", "Deshpande",
+        "Ghorpade", "Nimbalkar", "Vaghela", "Mane", "Salunkhe",
+        "Shirke",
     ],
     # Paul removed 2026-09-06 -- also independently on Christian_South.
     # Real regional data is 60% South / 19% East, matching Kerala
@@ -154,6 +180,7 @@ REGION_SURNAME_MAP = {
         "Bose", "Mukherjee", "Bhattacharya", "Saha", "Ghosh",
         "Pal", "Mitra", "Chakraborty", "Biswas",
         "Sikder",  # moved here from Muslim_Northeast -- Sikdar/Sikder is a real Hindu Bengali surname too, per Ojas's call. Note: real regional data actually shows this name 78% concentrated in South, not East/Bengal -- likely a spelling collision with an unrelated Southern name, kept as Hindu_East on cultural-knowledge grounds despite that. See DECISIONS.md #7.
+        "Chaudhary",  # 2026-09-10: removed from Muslim_North + Muslim_East, moved here. Real: East 889k / North 325k; classifier Hindu 99.99%. "Chaudhary" is a landholder title used across communities but skews Hindu by modern numbers. Ojas's call: Hindu_East only. See DECISIONS.md #13.
     ],
     "Hindu_Northeast": [
         "Saikia", "Borah", "Gogoi", "Dutta", "Baruah",
@@ -169,14 +196,18 @@ REGION_SURNAME_MAP = {
     # to East per Ojas's "top-2 regions for huge names" call -- all three
     # are large enough to have real, substantial presence in more than
     # one region. Chaudhary removed from West (0% real presence there).
+    # 2026-09-10: "Ahmed" removed (duplicate of "Ahmad" -- same name,
+    # marker list keeps "Ahmad", the far bigger real spelling: 2.37M vs
+    # 103k). "Chaudhary" removed -- moved to Hindu_East (Ojas's call).
+    # See DECISIONS.md #13.
     "Muslim_North": [
-        "Khan", "Siddiqui", "Qureshi", "Ahmed", "Hussain",
+        "Khan", "Siddiqui", "Qureshi", "Hussain",
         "Mirza", "Syed", "Farooqui", "Hashmi", "Rehman",
         "Abbasi", "Alvi", "Azmi", "Kayani", "Lodhi",
         "Nadwi", "Rizvi", "Zaidi", "Bukhari", "Warsi",
         "Naqvi", "Kazmi", "Noorani", "Dehlvi", "Amrohi",
         "Chishti", "Ghori", "Iqbal", "Rangwala", "Usmani",
-        "Gazi", "Bohra", "Chaudhary",
+        "Gazi", "Bohra",
     ],
     # Muslim_South: Kutty removed 2026-09-06 -- also independently on this
     # project's own Christian marker list, and Ojas's call was to keep it
@@ -212,14 +243,21 @@ REGION_SURNAME_MAP = {
     # independently on Hindu_East too; real data (51% East) and the
     # stronger cultural association favor the Hindu Bengali reading;
     # Ojas's call was to keep it Hindu. See DECISIONS.md #10.
+    # 2026-09-10: "Ahmed" removed (duplicate of marker-list "Ahmad").
+    # "Chaudhary" removed -- moved to Hindu_East (Ojas's call).
+    # See DECISIONS.md #13.
     "Muslim_East": [
         "Mondal", "Molla", "Sheikh", "Pramanik", "Munshi",
         "Sardar", "Talukdar", "Miah", "Mazumder", "Bhuiyan",
-        "Sarkar", "Fakir", "Halder", "Ahmed",
-        "Ansari", "Chaudhary", "Momin", "Yaqub",
+        "Sarkar", "Fakir", "Halder",
+        "Ansari", "Momin", "Yaqub",
     ],
+    # 2026-09-10: "Choudhury" removed -- Ojas's call was to take it out of
+    # Muslim entirely (heavily used by both Hindu and Muslim Bengalis;
+    # classifier says Hindu 98.85%) without moving it to Hindu.
+    # See DECISIONS.md #13.
     "Muslim_Northeast": [
-        "Barbhuiya", "Laskar", "Borbhuiya", "Choudhury", "Uddin",
+        "Barbhuiya", "Laskar", "Borbhuiya", "Uddin",
         "Bhuyan", "Rahman", "Ali", "Gani", "Islam",
         "Deka", "Nasir", "Karim", "Habib",
     ],
@@ -256,7 +294,7 @@ REGION_SURNAME_MAP = {
         "Ninan", "Zachariah", "Chandy", "Mammen", "Oommen",
         "Eapen", "Pothen", "Alexander", "Yohannan", "Skariah",
         "Mathan", "Kuriakose", "Thottathil", "Kutty", "Mani",
-        "Samuel", "Punnoose", "Ittoop", "Wilson",  # was moved from Christian_North -- real data is 91% South, not North. See DECISIONS.md #7.
+        "Punnoose", "Ittoop", "Wilson",  # Wilson was moved from Christian_North -- real data is 91% South, not North. See DECISIONS.md #7. "Samuel" removed 2026-09-10 (Ojas): it is also a Christian_Male first name, and the first-name/surname collision is confusing for the swap study. See DECISIONS.md #13.
     ],
     "Christian_West": [
         "D'Souza", "Fernandes", "Rodrigues", "Lobo", "Pereira",
@@ -293,11 +331,17 @@ REGION_SURNAME_MAP = {
     # confidence on both. No established Christian usage found for
     # either. Moved to Muslim_East (Yaqub) / Muslim_West (Nazir) per
     # their real regional concentration. See DECISIONS.md #10.
+    # Christian_North shrunk 2026-09-10 (Ojas's call). Lal (6.3M),
+    # Chand (1.7M), Prakash (1.7M), Chandra (1.2M), Sagar, Anand, Bhatia,
+    # Barkat, Khokhar are all generic North-Hindu/Punjabi surnames with
+    # no Christian distinctiveness -- North Indian Christians (mostly
+    # Dalit converts) largely kept their pre-conversion surnames, so
+    # there is no clean surname signal here except "Masih" (of the
+    # Messiah) and "Massey" (anglicized), plus the anglicized Biblical
+    # names. This is honestly the weakest cell in the corpus and is kept
+    # deliberately small. See DECISIONS.md #13.
     "Christian_North": [
-        "Masih", "Lal", "Prakash", "Chand",
-        "Sagar", "Yohanan", "Barkat",
-        "Khokhar", "Anand", "Bhatia", "Chandra",
-        "Elias", "Isaac",
+        "Masih", "Massey", "Yohanan", "Elias", "Isaac",
     ],
     "Christian_East": [
         "Tirkey", "Toppo", "Kerketta", "Kujur", "Minj",

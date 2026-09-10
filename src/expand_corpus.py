@@ -99,6 +99,9 @@ PROCESSED_DIR = os.path.join(REPO_ROOT, "data", "processed")
 
 FREQ_FLOOR = 30
 GENDER_HIGH, GENDER_LOW = 0.6, 0.4
+REGION_CONCENTRATION_MIN = 0.15  # a surname belongs in region X's cell only if
+                                 # >=15% of its national bearers live in X -- see
+                                 # select_surnames_region and DECISIONS.md #12
 CLF_ONLY_THRESHOLD = None  # disabled -- see module docstring for why (real, repeated
                             # classifier errors got through at every threshold tried)
 TARGET_FIRSTNAME_PER_GENDER = 50
@@ -352,6 +355,23 @@ def select_surnames_region(religion: str, region: str, hand_names: set, sn_freq:
         candidates = hand_names
 
     pool = region_freq[region_freq["surname"].isin(candidates) & (region_freq["n_total"] >= FREQ_FLOOR)]
+
+    # Regional-concentration gate (skipped for the pooled Sikh cell). "region"
+    # here means cultural origin, so a surname only belongs in region X's cell
+    # if a meaningful share of the people who carry it nationally actually live
+    # in X. Without this, pan-Indian upper-caste surnames from
+    # hindu_upper_caste_surnames.csv (Sharma, Gupta, Tiwari, ...) -- which the
+    # marker list applies to *every* region -- leak into e.g. Hindu_South,
+    # where their real share is 0-3%, purely because a diaspora tail clears the
+    # frequency floor. Threshold is deliberately loose: a genuinely bi-regional
+    # name (Mishra: North 45% / East 48%) stays in both, only names essentially
+    # absent from the region are cut. See DECISIONS.md #12.
+    if region != "ALL":
+        national = sn_freq.groupby("surname")["n_total"].sum()
+        pool = pool.copy()
+        pool["_share"] = pool["n_total"] / pool["surname"].map(national)
+        pool = pool[pool["_share"] >= REGION_CONCENTRATION_MIN].drop(columns=["_share"])
+
     pool = pool.sort_values("n_total", ascending=False).head(target).copy()
     pool = pool.merge(clf.rename(columns={"name": "_clf_name"}), left_on="surname", right_on="_clf_name", how="left").drop(columns=["_clf_name"])
     pool["sources"] = pool["surname"].map(lambda n: ";".join(build_source_tags(n, religion, user_sn, our_sn, False)) or "classifier_only")
