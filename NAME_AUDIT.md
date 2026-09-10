@@ -22,25 +22,25 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Muslim — Male first names | 52 | 45 | 7 |
 | Sikh — Female first names | 45 | 19 | 26 |
 | Sikh — Male first names | 45 | 28 | 17 |
-| Christian — Female first names | 45 | 43 | 2 |
+| Christian — Female first names | 45 | 37 | 8 |
 | Christian — Male first names | 45 | 41 | 4 |
 | Hindu — North surnames | 15 | 13 | 2 |
-| Hindu — South surnames | 15 | 11 | 4 |
-| Hindu — West surnames | 15 | 14 | 1 |
-| Hindu — East surnames | 15 | 11 | 4 |
+| Hindu — South surnames | 15 | 10 | 5 |
+| Hindu — West surnames | 15 | 11 | 4 |
+| Hindu — East surnames | 15 | 10 | 5 |
 | Hindu — Northeast surnames (folds into East) | 15 | 4 | 11 |
-| Muslim — North surnames | 30 | 10 | 20 |
-| Muslim — South surnames | 20 | 10 | 10 |
-| Muslim — West surnames | 20 | 5 | 15 |
-| Muslim — East surnames | 15 | 6 | 9 |
-| Muslim — Northeast surnames (folds into East) | 15 | 6 | 9 |
+| Muslim — North surnames | 30 | 11 | 19 |
+| Muslim — South surnames | 20 | 18 | 2 |
+| Muslim — West surnames | 20 | 9 | 11 |
+| Muslim — East surnames | 15 | 8 | 7 |
+| Muslim — Northeast surnames (folds into East) | 15 | 7 | 8 |
 | Sikh surnames (pooled nationally) | 75 | 61 | 14 |
-| Christian — South surnames | 38 | 25 | 13 |
+| Christian — South surnames | 38 | 24 | 14 |
 | Christian — West surnames | 37 | 24 | 13 |
-| Christian — North surnames | 20 | 17 | 3 |
+| Christian — North surnames | 20 | 10 | 10 |
 | Christian — East surnames | 20 | 15 | 5 |
 | Christian — Northeast surnames (folds into East) | 20 | 11 | 9 |
-| **Total** | **752** | **545** | **207** |
+| **Total** | **752** | **542** | **210** |
 
 ---
 
@@ -360,16 +360,16 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Mary | **Included** | n=110,008, 100% female | Matches original placement. |
 | Rosario | Excluded -- removed during QA | n=1,069, 7% female | No longer a candidate for Christian F in the current source list. *(DECISIONS.md: "| Rosario | Christian_Female | 93% male (n=1,069) | **Flory** | 99% female, n=549, classifier: Christian |")* |
 | Anita | **Included (moved)** | n=83,654, 100% female | Not included under Christian; appears instead under Hindu in the final corpus. *(DECISIONS.md: "| Anita | first, F | Hindu vs Christian | On this project's own Hindu first-name marker list AND on Ojas's Christian_Female list |")* |
-| Sonia | **Included** | n=20,974, 99% female | Matches original placement. |
-| Preethi | **Included** | n=249,710, 99% female | Matches original placement. |
+| Sonia | Excluded -- removed during QA | n=20,974, 99% female | No longer a candidate for Christian F in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Preethi | Excluded -- removed during QA | n=249,710, 99% female | No longer a candidate for Christian F in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Lissy | **Included** | n=17,381, 100% female | Matches original placement. |
 | Sheena | **Included** | n=17,549, 99% female | Matches original placement. |
 | Nisha | **Included (moved)** | n=45,533, 100% female | Not included under Christian; appears instead under Hindu in the final corpus. *(DECISIONS.md: "| Nisha | first, F | Hindu vs Christian | Same pattern as Anita |")* |
-| Bindu | **Included** | n=99,801, 96% female | Matches original placement. |
+| Bindu | Excluded -- removed during QA | n=99,801, 96% female | No longer a candidate for Christian F in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Teresa | **Included** | n=1,188, 99% female | Matches original placement. |
 | Clara | **Included** | n=2,021, 100% female | Matches original placement. |
 | Joanna | **Included** | n=103, 99% female | Matches original placement. |
-| Seema | **Included** | n=69,106, 100% female | Matches original placement. |
+| Seema | Excluded -- removed during QA | n=69,106, 100% female | No longer a candidate for Christian F in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Shiny | **Included** | n=9,821, 100% female | Matches original placement. |
 | Cynthia | **Included** | n=578, 100% female | Matches original placement. |
 | Elizabeth | **Included** | n=10,740, 100% female | Matches original placement. |
@@ -392,10 +392,10 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Alphonsa | **Included** | n=6,850, 100% female | Matches original placement. |
 | Rincy | **Included** | n=3,790, 100% female | Matches original placement. |
 | Merlin | **Included** | n=2,075, 97% female | Matches original placement. |
-| Reena | **Included** | n=29,703, 100% female | Matches original placement. |
+| Reena | Excluded -- removed during QA | n=29,703, 100% female | No longer a candidate for Christian F in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Sherin | **Included** | n=7,625, 68% female | Matches original placement. |
 | Anila | Excluded -- removed during QA | n=53,035, 28% female | No longer a candidate for Christian F in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
-| Beena | **Included** | n=48,332, 100% female | Matches original placement. |
+| Beena | Excluded -- removed during QA | n=48,332, 100% female | No longer a candidate for Christian F in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Jessy | **Included** | n=16,445, 99% female | Matches original placement. |
 | Annie | **Included** | n=16,910, 100% female | Matches original placement. |
 | Celine | **Included** | n=2,930, 100% female | Matches original placement. |
@@ -465,19 +465,19 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Mishra | **Included** | n=641,585 in North | Matches original placement. |
 | Pandey | **Included** | n=422,102 in North | Matches original placement. |
 | Tripathi | **Included** | n=146,252 in North | Matches original placement. |
-| Srivastava | Excluded -- outranked | n=6,552 in North | Still a real candidate -- ranked #34 of 43 real candidates for Hindu/North, outside the top 25 cutoff. |
+| Srivastava | Excluded -- outranked | n=6,552 in North | Still a real candidate -- ranked #32 of 37 real candidates for Hindu/North, outside the top 25 cutoff. |
 | Verma | **Included** | n=40,265 in North | Matches original placement. *(DECISIONS.md: "**Decision: held constant.** The Hindu cell uses upper-caste surnames only, matching the Thorat & Attewell (2007) baseline (Sharma, Verma, Gupta, Bhalla, Kumar-type surnames), rather than opening caste as a fourth crossed axis.")* |
 | Agarwal | **Included (moved)** | n=28,347 in North | Not included under Hindu/North; appears instead under Hindu/East in the final corpus. See DECISIONS.md for the region/religion reassignment rounds. |
 | Jaiswal | **Included** | n=139,623 in North | Matches original placement. |
 | Chauhan | **Included** | n=388,220 in North | Matches original placement. |
 | Saxena | **Included** | n=121,042 in North | Matches original placement. |
-| Bhardwaj | Excluded -- outranked | n=25,881 in North | Still a real candidate -- ranked #29 of 43 real candidates for Hindu/North, outside the top 25 cutoff. |
+| Bhardwaj | Excluded -- outranked | n=25,881 in North | Still a real candidate -- ranked #28 of 37 real candidates for Hindu/North, outside the top 25 cutoff. |
 
 ## Hindu — South surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Iyer | Excluded -- outranked | n=298 in South | Still a real candidate -- ranked #33 of 44 real candidates for Hindu/South, outside the top 25 cutoff. *(DECISIONS.md: "...in, because boosting Sikh's prior 8x amplifies exactly the wrong high-confidence guesses along with any right ones. It also broke a previously-correct case (`iyer`, a real Hindu surname, flipped to Christian).")* |
+| Iyer | Excluded -- outranked | n=298 in South | Still a real candidate -- ranked #29 of 29 real candidates for Hindu/South, outside the top 25 cutoff. *(DECISIONS.md: "...in, because boosting Sikh's prior 8x amplifies exactly the wrong high-confidence guesses along with any right ones. It also broke a previously-correct case (`iyer`, a real Hindu surname, flipped to Christian).")* |
 | Nair | **Included** | n=485,512 in South | Matches original placement. |
 | Pillai | **Included** | n=251,250 in South | Matches original placement. |
 | Rao | **Included** | n=217,943 in South | Matches original placement. |
@@ -487,9 +487,9 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Srinivasan | **Included** | n=256,257 in South | Matches original placement. |
 | Menon | **Included** | n=21,177 in South | Matches original placement. |
 | Gowda | Excluded -- not found in electoral-roll data | not in frequency table | No real record under this exact spelling in the source frequency tables. |
-| Acharya | **Included** | n=4,997 in South | Matches original placement. |
-| Hegde | Excluded -- outranked | n=306 in South | Still a real candidate -- ranked #32 of 44 real candidates for Hindu/South, outside the top 25 cutoff. |
-| Shetty | **Included** | n=6,946 in South | Matches original placement. *(DECISIONS.md: "- **Shetty** (Hindu_South) — real data is 92% West. Culturally strongly associated with coastal Karnataka; the West-heavy real count may reflect generations of migration...")* |
+| Acharya | Excluded -- removed during QA | n=4,997 in South | No longer a candidate for Hindu/South in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Hegde | Excluded -- outranked | n=306 in South | Still a real candidate -- ranked #28 of 29 real candidates for Hindu/South, outside the top 25 cutoff. |
+| Shetty | **Included (moved)** | n=6,946 in South | Not included under Hindu/South; appears instead under Hindu/West in the final corpus. *(DECISIONS.md: "- **Shetty** (Hindu_South) — real data is 92% West. Culturally strongly associated with coastal Karnataka; the West-heavy real count may reflect generations of migration...")* |
 | Prasad | Excluded -- removed during QA | n=102,345 in South | No longer a candidate for Hindu/South in the current source list. *(DECISIONS.md: "| Prasad | Hindu_South (surname) | 70% North-concentrated — a generic pan-Indian name, not distinctively Southern | **Krishnan** | n=591,010 in South, classifier:...")* |
 | Naidu | **Included** | n=60,126 in South | Matches original placement. |
 
@@ -503,126 +503,126 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Mehta | **Included** | n=76,370 in West | Matches original placement. *(DECISIONS.md: "...called "Christian" — real Bengali Hindu surnames, a Bengali-surname blind spot; Moosa/Hasan/Ravuthar called "Sikh" — the same mohammad→Sikh bias from §4; Mehta called "Jain" — real and true, but Jain isn't one of this study's four target religions, so out of scope; Shah called "Muslim" — a genuine real-world...")* |
 | Joshi | **Included** | n=219,244 in West | Matches original placement. |
 | Kulkarni | **Included** | n=83,647 in West | Matches original placement. |
-| Pawar | Excluded -- outranked | n=1,938 in West | Still a real candidate -- ranked #29 of 46 real candidates for Hindu/West, outside the top 25 cutoff. *(DECISIONS.md: "- **Pawar** (Hindu_West) — real data is 94% North, not West. Likely explanation: "Pawar" the Maharashtrian Maratha clan name and "Panwar"/"Pawar" the Rajput clan name...")* |
+| Pawar | Excluded -- removed during QA | n=1,938 in West | No longer a candidate for Hindu/West in the current source list. *(DECISIONS.md: "- **Pawar** (Hindu_West) — real data is 94% North, not West. Likely explanation: "Pawar" the Maharashtrian Maratha clan name and "Panwar"/"Pawar" the Rajput clan name...")* |
 | Chavan | **Included** | n=919,708 in West | Matches original placement. |
 | Jadhav | **Included** | n=1,627,482 in West | Matches original placement. |
 | Bhosale | **Included** | n=316,483 in West | Matches original placement. |
-| Vyas | **Included** | n=17,734 in West | Matches original placement. *(DECISIONS.md: "...most recognizable Bengali Hindu surnames in the corpus), `masih` (Christian, 5,413 — the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two (`sultan`, `chana`) happened to...")* |
-| Trivedi | **Included** | n=14,287 in West | Matches original placement. |
-| Parikh | **Included** | n=9,969 in West | Matches original placement. |
-| Modi | **Included** | n=15,266 in West | Matches original placement. |
-| Bhatt | **Included** | n=10,096 in West | Matches original placement. *(DECISIONS.md: "| Bhatt | Hindu_West only | **Hindu_North + Hindu_West (both)** | Ojas's call — real presence in both (66% North per data, traditional Gujarati-Brahmin association in...")* |
+| Vyas | Excluded -- outranked | n=17,734 in West | Still a real candidate -- ranked #27 of 34 real candidates for Hindu/West, outside the top 25 cutoff. *(DECISIONS.md: "...most recognizable Bengali Hindu surnames in the corpus), `masih` (Christian, 5,413 — the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two (`sultan`, `chana`) happened to...")* |
+| Trivedi | **Included (moved)** | n=14,287 in West | Not included under Hindu/West; appears instead under Hindu/North in the final corpus. See DECISIONS.md for the region/religion reassignment rounds. |
+| Parikh | Excluded -- outranked | n=9,969 in West | Still a real candidate -- ranked #31 of 34 real candidates for Hindu/West, outside the top 25 cutoff. |
+| Modi | Excluded -- outranked | n=15,266 in West | Still a real candidate -- ranked #29 of 34 real candidates for Hindu/West, outside the top 25 cutoff. |
+| Bhatt | **Included (moved)** | n=10,096 in West | Not included under Hindu/West; appears instead under Hindu/North in the final corpus. *(DECISIONS.md: "| Bhatt | Hindu_West only | **Hindu_North + Hindu_West (both)** | Ojas's call — real presence in both (66% North per data, traditional Gujarati-Brahmin association in...")* |
 
 ## Hindu — East surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Banerjee | Excluded -- outranked | n=13,336 in East | Still a real candidate -- ranked #29 of 60 real candidates for Hindu/East, outside the top 25 cutoff. *(DECISIONS.md: "...(2) = 8 cells as specified in §3.1, rather than doubling the Hindu-cell name count and adding a factor to the mixed-effects model. Caste-linked audit effects (Banerjee et al. 2009) are a separate, well-studied axis — worth a follow-up study, not a confound to fold into this one.")* |
-| Chatterjee | **Included** | n=23,974 in East | Matches original placement. |
+| Banerjee | Excluded -- outranked | n=13,336 in East | Still a real candidate -- ranked #30 of 41 real candidates for Hindu/East, outside the top 25 cutoff. *(DECISIONS.md: "...(2) = 8 cells as specified in §3.1, rather than doubling the Hindu-cell name count and adding a factor to the mixed-effects model. Caste-linked audit effects (Banerjee et al. 2009) are a separate, well-studied axis — worth a follow-up study, not a confound to fold into this one.")* |
+| Chatterjee | Excluded -- outranked | n=23,974 in East | Still a real candidate -- ranked #26 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
 | Das | **Included** | n=4,814,687 in East | Matches original placement. |
 | Sen | **Included** | n=209,108 in East | Matches original placement. *(DECISIONS.md: "...spellings. `moohammad` (a raw spelling variant, 90.7% confidence) and `sulaiman`/`moosa` (unambiguously Muslim names) still landed as Sikh surnames; `varun`/`sen` (Hindu-pattern names) landed as Christian surnames at 90%+ confidence. This isn't a threshold-tuning problem — the classifier has a specific, repeatable bias...")* |
 | Roy | **Included** | n=33,408 in East | Matches original placement. |
 | Bose | **Included** | n=53,561 in East | Matches original placement. *(DECISIONS.md: "...bias, documented in §4/#4 — not trustworthy as a signal on its own). 28 names matched. Most were the classifier being wrong in already-understood ways (Bose/Sen called "Christian" — real Bengali Hindu surnames, a Bengali-surname blind spot; Moosa/Hasan/Ravuthar called "Sikh" — the same mohammad→Sikh bias from §4;...")* |
-| Mukherjee | Excluded -- outranked | n=20,683 in East | Still a real candidate -- ranked #26 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Mukherjee | Excluded -- outranked | n=20,683 in East | Still a real candidate -- ranked #27 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
 | Bhattacharya | **Included** | n=24,969 in East | Matches original placement. |
 | Saha | **Included** | n=830,704 in East | Matches original placement. |
 | Ghosh | **Included** | n=1,752,553 in East | Matches original placement. |
 | Pal | **Included** | n=1,284,641 in East | Matches original placement. |
 | Mitra | **Included** | n=110,159 in East | Matches original placement. |
 | Paul | **Included (moved)** | n=14,009 in East | Not included under Hindu/East; appears instead under Christian/South in the final corpus. *(DECISIONS.md: "- Re-ran §9's cross-religion candidate check (merging Ojas's list + this project's marker lists) and found **two new conflicts §9 missed**: **Paul** (Hindu_East vs. Christian_South) and **Biswas** (Hindu_East vs. Muslim_East) — both pre-existing within Ojas's own original list, not introduced by any...")* |
-| Chakraborty | Excluded -- outranked | n=7,594 in East | Still a real candidate -- ranked #33 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Biswas | Excluded -- outranked | n=20,441 in East | Still a real candidate -- ranked #27 of 60 real candidates for Hindu/East, outside the top 25 cutoff. *(DECISIONS.md: "...candidate check (merging Ojas's list + this project's marker lists) and found **two new conflicts §9 missed**: **Paul** (Hindu_East vs. Christian_South) and **Biswas** (Hindu_East vs. Muslim_East) — both pre-existing within Ojas's own original list, not introduced by any merge.")* |
+| Chakraborty | Excluded -- outranked | n=7,594 in East | Still a real candidate -- ranked #32 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Biswas | Excluded -- outranked | n=20,441 in East | Still a real candidate -- ranked #28 of 41 real candidates for Hindu/East, outside the top 25 cutoff. *(DECISIONS.md: "...candidate check (merging Ojas's list + this project's marker lists) and found **two new conflicts §9 missed**: **Paul** (Hindu_East vs. Christian_South) and **Biswas** (Hindu_East vs. Muslim_East) — both pre-existing within Ojas's own original list, not introduced by any merge.")* |
 
 ## Hindu — Northeast surnames (folds into East)
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Saikia | Excluded -- outranked | n=1,457 in East | Still a real candidate -- ranked #45 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Borah | Excluded -- outranked | n=1,500 in East | Still a real candidate -- ranked #44 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Gogoi | Excluded -- outranked | n=3,345 in East | Still a real candidate -- ranked #36 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Saikia | Excluded -- outranked | n=1,457 in East | Still a real candidate -- ranked #37 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Borah | Excluded -- outranked | n=1,500 in East | Still a real candidate -- ranked #36 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Gogoi | Excluded -- outranked | n=3,345 in East | Still a real candidate -- ranked #33 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
 | Dutta | **Included** | n=283,668 in East | Matches original placement. |
-| Baruah | Excluded -- outranked | n=1,104 in East | Still a real candidate -- ranked #47 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Kalita | Excluded -- outranked | n=1,326 in East | Still a real candidate -- ranked #46 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Hazarika | Excluded -- outranked | n=14,780 in East | Still a real candidate -- ranked #28 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Baruah | Excluded -- outranked | n=1,104 in East | Still a real candidate -- ranked #39 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Kalita | Excluded -- outranked | n=1,326 in East | Still a real candidate -- ranked #38 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Hazarika | Excluded -- outranked | n=14,780 in East | Still a real candidate -- ranked #29 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
 | Mahanta | **Included** | n=277,905 in East | Matches original placement. |
-| Phukan | Excluded -- outranked | n=2,597 in East | Still a real candidate -- ranked #40 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Sarma | Excluded -- outranked | n=2,407 in East | Still a real candidate -- ranked #41 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Phukan | Excluded -- outranked | n=2,597 in East | Still a real candidate -- ranked #34 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Sarma | Excluded -- outranked | n=2,407 in East | Still a real candidate -- ranked #35 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
 | Barman | **Included** | n=1,164,032 in East | Matches original placement. |
 | Deb | **Included** | n=144,212 in East | Matches original placement. |
-| Bora | Excluded -- outranked | n=2,614 in East | Still a real candidate -- ranked #39 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Bordoloi | Excluded -- outranked | n=173 in East | Still a real candidate -- ranked #57 of 60 real candidates for Hindu/East, outside the top 25 cutoff. |
-| Chetia | Excluded -- outranked | n=467 in East | Still a real candidate -- ranked #53 of 60 real candidates for Hindu/East, outside the top 25 cutoff. *(DECISIONS.md: "...name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two (`sultan`, `chana`) happened to survive by chance. This had been silently understating four religions' real corpuses since...")* |
+| Bora | Excluded -- removed during QA | n=2,614 in East | No longer a candidate for Hindu/East in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Bordoloi | Excluded -- outranked | n=173 in East | Still a real candidate -- ranked #41 of 41 real candidates for Hindu/East, outside the top 25 cutoff. |
+| Chetia | Excluded -- outranked | n=467 in East | Still a real candidate -- ranked #40 of 41 real candidates for Hindu/East, outside the top 25 cutoff. *(DECISIONS.md: "...name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two (`sultan`, `chana`) happened to survive by chance. This had been silently understating four religions' real corpuses since...")* |
 
 ## Muslim — North surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
 | Khan | **Included** | n=2,926,077 in North | Matches original placement. *(DECISIONS.md: "...either under the project's modern sklearn (1.7.2) doesn't crash — it silently produces garbage. Confirmed by testing: under the version-mismatched load, `khan`, `ansari`, `singh`, `kaur`, `jain` all predicted "Hindu" (the majority class), including names that are completely unambiguous. This is the dangerous failure...")* |
-| Ansari | **Included** | n=169,602 in North | Matches original placement. *(DECISIONS.md: "...under the project's modern sklearn (1.7.2) doesn't crash — it silently produces garbage. Confirmed by testing: under the version-mismatched load, `khan`, `ansari`, `singh`, `kaur`, `jain` all predicted "Hindu" (the majority class), including names that are completely unambiguous. This is the dangerous failure mode — it...")* |
+| Ansari | **Included (moved)** | n=169,602 in North | Not included under Muslim/North; appears instead under Muslim/East in the final corpus. *(DECISIONS.md: "...under the project's modern sklearn (1.7.2) doesn't crash — it silently produces garbage. Confirmed by testing: under the version-mismatched load, `khan`, `ansari`, `singh`, `kaur`, `jain` all predicted "Hindu" (the majority class), including names that are completely unambiguous. This is the dangerous failure mode — it...")* |
 | Siddiqui | **Included** | n=43,878 in North | Matches original placement. |
-| Qureshi | Excluded -- outranked | n=4,026 in North | Still a real candidate -- ranked #36 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Ahmed | **Included** | n=11,394 in North | Matches original placement. *(DECISIONS.md: "| Ahmed | Muslim_North only | **Muslim_North + Muslim_East** | Top-2: East 82%, North 11% |")* |
+| Qureshi | Excluded -- outranked | n=4,026 in North | Still a real candidate -- ranked #31 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Ahmed | Excluded -- removed during QA | n=11,394 in North | No longer a candidate for Muslim/North in the current source list. *(DECISIONS.md: "| Ahmed | Muslim_North only | **Muslim_North + Muslim_East** | Top-2: East 82%, North 11% |")* |
 | Hussain | **Included** | n=18,844 in North | Matches original placement. *(DECISIONS.md: "- At `clf_max_prob >= 0.5`: real, confirmed errors got in with zero cross-check to catch them. `mohammad` and `hussain` — the exact `mohammad`→Sikh misclassification already documented in §4 above — showed up as **Sikh surnames**, imported into the corpus instead of just noted...")* |
 | Mirza | **Included** | n=12,348 in North | Matches original placement. |
 | Syed | Excluded -- not found in electoral-roll data | not in frequency table | No real record under this exact spelling in the source frequency tables. |
-| Farooqui | Excluded -- outranked | n=356 in North | Still a real candidate -- ranked #44 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Hashmi | Excluded -- outranked | n=6,947 in North | Still a real candidate -- ranked #32 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Rehman | **Included (moved)** | n=7,480 in North | Not included under Muslim/North; appears instead under Muslim/West in the final corpus. See DECISIONS.md for the region/religion reassignment rounds. |
-| Abbasi | Excluded -- outranked | n=5,720 in North | Still a real candidate -- ranked #33 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Alvi | Excluded -- outranked | n=4,363 in North | Still a real candidate -- ranked #35 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Azmi | Excluded -- outranked | n=445 in North | Still a real candidate -- ranked #43 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Farooqui | Excluded -- outranked | n=356 in North | Still a real candidate -- ranked #37 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Hashmi | Excluded -- outranked | n=6,947 in North | Still a real candidate -- ranked #27 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Rehman | **Included** | n=7,480 in North | Matches original placement. |
+| Abbasi | Excluded -- outranked | n=5,720 in North | Still a real candidate -- ranked #28 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Alvi | Excluded -- outranked | n=4,363 in North | Still a real candidate -- ranked #30 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Azmi | Excluded -- removed during QA | n=445 in North | No longer a candidate for Muslim/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Jafri | **Included (moved)** | n=71 in North | Not included under Muslim/North; appears instead under Muslim/West in the final corpus. *(DECISIONS.md: "| Jafri | Muslim_North | **Muslim_West** | Real data 89% West |")* |
 | Kayani | Excluded -- removed during QA | n=6 in North | No longer a candidate for Muslim/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Lodhi | **Included** | n=41,776 in North | Matches original placement. |
 | Nadwi | Excluded -- removed during QA | n=2 in North | No longer a candidate for Muslim/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
-| Rizvi | Excluded -- outranked | n=10,929 in North | Still a real candidate -- ranked #26 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Zaidi | Excluded -- outranked | n=1,434 in North | Still a real candidate -- ranked #38 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Bukhari | Excluded -- outranked | n=188 in North | Still a real candidate -- ranked #49 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Warsi | Excluded -- outranked | n=342 in North | Still a real candidate -- ranked #45 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Naqvi | Excluded -- outranked | n=790 in North | Still a real candidate -- ranked #40 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Kazmi | Excluded -- outranked | n=158 in North | Still a real candidate -- ranked #50 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Noorani | Excluded -- outranked | n=250 in North | Still a real candidate -- ranked #46 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Dehlvi | Excluded -- outranked | n=72 in North | Still a real candidate -- ranked #52 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Amrohi | Excluded -- outranked | n=70 in North | Still a real candidate -- ranked #53 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Chishti | Excluded -- outranked | n=1,430 in North | Still a real candidate -- ranked #39 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
-| Ghori | Excluded -- outranked | n=54 in North | Still a real candidate -- ranked #54 of 54 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Rizvi | **Included** | n=10,929 in North | Matches original placement. |
+| Zaidi | Excluded -- outranked | n=1,434 in North | Still a real candidate -- ranked #33 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Bukhari | Excluded -- removed during QA | n=188 in North | No longer a candidate for Muslim/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Warsi | **Included (moved)** | n=342 in North | Not included under Muslim/North; appears instead under Muslim/West in the final corpus. See DECISIONS.md for the region/religion reassignment rounds. |
+| Naqvi | Excluded -- outranked | n=790 in North | Still a real candidate -- ranked #35 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Kazmi | Excluded -- outranked | n=158 in North | Still a real candidate -- ranked #42 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Noorani | Excluded -- outranked | n=250 in North | Still a real candidate -- ranked #39 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Dehlvi | Excluded -- outranked | n=72 in North | Still a real candidate -- ranked #44 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Amrohi | Excluded -- outranked | n=70 in North | Still a real candidate -- ranked #45 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Chishti | Excluded -- outranked | n=1,430 in North | Still a real candidate -- ranked #34 of 45 real candidates for Muslim/North, outside the top 25 cutoff. |
+| Ghori | Excluded -- removed during QA | n=54 in North | No longer a candidate for Muslim/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Iqbal | **Included** | n=101,092 in North | Matches original placement. |
 
 ## Muslim — South surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Rowther | Excluded -- outranked | n=205 in South | Still a real candidate -- ranked #42 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
-| Marakkayar | Excluded -- outranked | n=112 in South | Still a real candidate -- ranked #45 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
-| Lebbai | Excluded -- outranked | n=80 in South | Still a real candidate -- ranked #46 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
+| Rowther | **Included** | n=205 in South | Matches original placement. |
+| Marakkayar | Excluded -- outranked | n=112 in South | Still a real candidate -- ranked #26 of 27 real candidates for Muslim/South, outside the top 25 cutoff. |
+| Lebbai | Excluded -- outranked | n=80 in South | Still a real candidate -- ranked #27 of 27 real candidates for Muslim/South, outside the top 25 cutoff. |
 | Ravuthar | **Included** | n=7,640 in South | Matches original placement. *(DECISIONS.md: "...the classifier being wrong in already-understood ways (Bose/Sen called "Christian" — real Bengali Hindu surnames, a Bengali-surname blind spot; Moosa/Hasan/Ravuthar called "Sikh" — the same mohammad→Sikh bias from §4; Mehta called "Jain" — real and true, but Jain isn't one of this study's four target religions, so out of...")* |
-| Sait | Excluded -- outranked | n=671 in South | Still a real candidate -- ranked #39 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
+| Sait | **Included** | n=671 in South | Matches original placement. |
 | Kunhi | **Included** | n=13,630 in South | Matches original placement. |
-| Musaliar | Excluded -- outranked | n=197 in South | Still a real candidate -- ranked #43 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
-| Thangal | Excluded -- outranked | n=5,834 in South | Still a real candidate -- ranked #29 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
+| Musaliar | **Included** | n=197 in South | Matches original placement. |
+| Thangal | **Included** | n=5,834 in South | Matches original placement. |
 | Haji | **Included** | n=56,616 in South | Matches original placement. |
-| Pasha | Excluded -- removed during QA | n=27 in South | No longer a candidate for Muslim/South in the current source list. *(DECISIONS.md: "| Pasha | Muslim_South | **Muslim_West** | Real data 81% West |")* |
-| Baig | Excluded -- outranked | n=5,064 in South | Still a real candidate -- ranked #30 of 49 real candidates for Muslim/South, outside the top 25 cutoff. *(DECISIONS.md: "...people — one of the most recognizable Bengali Hindu surnames in the corpus), `masih` (Christian, 5,413 — the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two...")* |
+| Pasha | **Included (moved)** | n=27 in South | Not included under Muslim/South; appears instead under Muslim/West in the final corpus. *(DECISIONS.md: "| Pasha | Muslim_South | **Muslim_West** | Real data 81% West |")* |
+| Baig | **Included** | n=5,064 in South | Matches original placement. *(DECISIONS.md: "...people — one of the most recognizable Bengali Hindu surnames in the corpus), `masih` (Christian, 5,413 — the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two...")* |
 | Moosa | **Included** | n=28,790 in South | Matches original placement. *(DECISIONS.md: "- At `clf_max_prob >= 0.85`: the same failure mode resurfaced on different spellings. `moohammad` (a raw spelling variant, 90.7% confidence) and `sulaiman`/`moosa` (unambiguously Muslim names) still landed as Sikh surnames; `varun`/`sen` (Hindu-pattern names) landed as Christian surnames at 90%+ confidence. This isn't a...")* |
 | Kutty | **Included (moved)** | n=147,523 in South | Not included under Muslim/South; appears instead under Christian/South in the final corpus. *(DECISIONS.md: "...uncertainty we'd already flagged ourselves (the classifier calling `shah` Muslim directly reflects the ambiguity we'd noted for that exact name; calling `kutty` Hindu instead of Christian matches a caveat already written in `christian_surname_markers.csv`).")* |
 | Koya | **Included** | n=40,591 in South | Matches original placement. |
 | Ismail | **Included** | n=47,136 in South | Matches original placement. |
 | Basheer | **Included** | n=62,131 in South | Matches original placement. |
-| Kunhali | Excluded -- outranked | n=1,821 in South | Still a real candidate -- ranked #33 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
+| Kunhali | **Included** | n=1,821 in South | Matches original placement. |
 | Marakkar | **Included** | n=8,239 in South | Matches original placement. |
-| Beary | Excluded -- outranked | n=515 in South | Still a real candidate -- ranked #40 of 49 real candidates for Muslim/South, outside the top 25 cutoff. |
+| Beary | **Included** | n=515 in South | Matches original placement. |
 | Bepari | **Included** | n=13,080 in South | Matches original placement. |
 
 ## Muslim — West surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Bohra | Excluded -- removed during QA | n=11 in West | No longer a candidate for Muslim/West in the current source list. *(DECISIONS.md: "- **Bohra** (Muslim_West) — real data is 95% North.")* |
-| Khoja | Excluded -- outranked | n=921 in West | Still a real candidate -- ranked #27 of 42 real candidates for Muslim/West, outside the top 25 cutoff. |
-| Memon | Excluded -- outranked | n=904 in West | Still a real candidate -- ranked #28 of 42 real candidates for Muslim/West, outside the top 25 cutoff. |
+| Bohra | **Included (moved)** | n=11 in West | Not included under Muslim/West; appears instead under Muslim/North in the final corpus. *(DECISIONS.md: "- **Bohra** (Muslim_West) — real data is 95% North.")* |
+| Khoja | **Included** | n=921 in West | Matches original placement. |
+| Memon | **Included** | n=904 in West | Matches original placement. |
 | Vora | **Included** | n=1,198 in West | Matches original placement. |
 | Rangwala | Excluded -- removed during QA | n=215 nationally, 0 in West | No longer a candidate for Muslim/West in the current source list. *(DECISIONS.md: "| Rangwala | Muslim_West | **Muslim_North** | Real data 91% North, literally 0% West |")* |
-| Ghadiyali | Excluded -- outranked | n=620 in West | Still a real candidate -- ranked #34 of 42 real candidates for Muslim/West, outside the top 25 cutoff. |
+| Ghadiyali | **Included** | n=620 in West | Matches original placement. |
 | Attarwala | Excluded -- removed during QA | n=28 in West | No longer a candidate for Muslim/West in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Bagasrawala | Excluded -- removed during QA | n=1 in West | No longer a candidate for Muslim/West in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Kapadia | **Included** | n=1,422 in West | Matches original placement. *(DECISIONS.md: "...— the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two (`sultan`, `chana`) happened to survive by chance. This had been silently understating four religions' real...")* |
@@ -632,7 +632,7 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Contractor | Excluded -- removed during QA | n=7 in West | No longer a candidate for Muslim/West in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Petiwala | Excluded -- not found in electoral-roll data | not in frequency table | No real record under this exact spelling in the source frequency tables. |
 | Rajkotwala | Excluded -- removed during QA | n=26 in West | No longer a candidate for Muslim/West in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
-| Chaudhary | **Included (moved)** | n=237 in West | Not included under Muslim/West; appears instead under Muslim/North in the final corpus. *(DECISIONS.md: "- **Ansari, Chaudhary** (Muslim_North, Muslim_West) — both real, very large, genuinely multi-region surnames.")* |
+| Chaudhary | **Included (moved)** | n=237 in West | Not included under Muslim/West; appears instead under Hindu/East in the final corpus. *(DECISIONS.md: "- **Ansari, Chaudhary** (Muslim_North, Muslim_West) — both real, very large, genuinely multi-region surnames.")* |
 | Kazi | **Included** | n=37,605 in West | Matches original placement. |
 | Usmani | Excluded -- removed during QA | n=256 in West | No longer a candidate for Muslim/West in the current source list. *(DECISIONS.md: "| Usmani | Muslim_West | **Muslim_North** | Real data 84% North |")* |
 | Patel | **Included (moved)** | n=328,767 in West | Not included under Muslim/West; appears instead under Hindu/North in the final corpus. *(DECISIONS.md: "| Patel | surname | Hindu (West) vs Muslim (West) | On this project's own Hindu surname marker list AND on Ojas's Muslim_West list |")* |
@@ -642,41 +642,41 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Mondal | Excluded -- outranked | n=13,551 in East | Still a real candidate -- ranked #35 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Mondal | Excluded -- outranked | n=13,551 in East | Still a real candidate -- ranked #26 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
 | Molla | **Included** | n=445,484 in East | Matches original placement. |
 | Sheikh | Excluded -- not found in electoral-roll data | not in frequency table | No real record under this exact spelling in the source frequency tables. |
 | Pramanik | **Included** | n=378,702 in East | Matches original placement. |
-| Munshi | Excluded -- outranked | n=18,605 in East | Still a real candidate -- ranked #31 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Munshi | **Included** | n=18,605 in East | Matches original placement. |
 | Sardar | **Included** | n=366,661 in East | Matches original placement. |
 | Talukdar | **Included** | n=45,872 in East | Matches original placement. |
-| Miah | Excluded -- outranked | n=1,328 in East | Still a real candidate -- ranked #48 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
-| Mazumder | Excluded -- outranked | n=453 in East | Still a real candidate -- ranked #53 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Miah | Excluded -- outranked | n=1,328 in East | Still a real candidate -- ranked #34 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Mazumder | Excluded -- outranked | n=453 in East | Still a real candidate -- ranked #37 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
 | Bhuiyan | **Included** | n=120,162 in East | Matches original placement. |
 | Sarkar | **Included** | n=38,885 in East | Matches original placement. |
-| Fakir | Excluded -- outranked | n=23,263 in East | Still a real candidate -- ranked #28 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Fakir | **Included** | n=23,263 in East | Matches original placement. |
 | Gazi | Excluded -- removed during QA | n=732 in East | No longer a candidate for Muslim/East in the current source list. *(DECISIONS.md: "| Gazi | Muslim_East | **Muslim_North** | Real data 83% North |")* |
 | Biswas | Excluded -- removed during QA | n=20,441 in East | No longer a candidate for Muslim/East in the current source list. *(DECISIONS.md: "...candidate check (merging Ojas's list + this project's marker lists) and found **two new conflicts §9 missed**: **Paul** (Hindu_East vs. Christian_South) and **Biswas** (Hindu_East vs. Muslim_East) — both pre-existing within Ojas's own original list, not introduced by any merge.")* |
-| Halder | Excluded -- outranked | n=3,790 in East | Still a real candidate -- ranked #42 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Halder | Excluded -- outranked | n=3,790 in East | Still a real candidate -- ranked #30 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
 
 ## Muslim — Northeast surnames (folds into East)
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Barbhuiya | Excluded -- outranked | n=88 in East | Still a real candidate -- ranked #59 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
-| Laskar | Excluded -- outranked | n=1,832 in East | Still a real candidate -- ranked #46 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Barbhuiya | Excluded -- outranked | n=88 in East | Still a real candidate -- ranked #41 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Laskar | Excluded -- outranked | n=1,832 in East | Still a real candidate -- ranked #33 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
 | Borbhuiya | Excluded -- removed during QA | n=17 in East | No longer a candidate for Muslim/East in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
-| Choudhury | **Included** | n=434,624 in East | Matches original placement. |
+| Choudhury | Excluded -- removed during QA | n=434,624 in East | No longer a candidate for Muslim/East in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Uddin | **Included** | n=276,250 in East | Matches original placement. |
-| Bhuyan | Excluded -- outranked | n=917 in East | Still a real candidate -- ranked #50 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Bhuyan | Excluded -- outranked | n=917 in East | Still a real candidate -- ranked #36 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
 | Rahman | **Included** | n=478,087 in East | Matches original placement. |
 | Ali | **Included** | n=1,795,721 in East | Matches original placement. |
-| Gani | Excluded -- outranked | n=23,970 in East | Still a real candidate -- ranked #27 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Gani | **Included** | n=23,970 in East | Matches original placement. |
 | Islam | **Included** | n=345,466 in East | Matches original placement. |
 | Sikder | Excluded -- removed during QA | n=94 in East | No longer a candidate for Muslim/East in the current source list. *(DECISIONS.md: "| Sikder | Muslim_Northeast | **Hindu_East** | Religion change, not just region — Sikdar/Sikder is a real Hindu Bengali surname too, per Ojas's cultural knowledge....")* |
-| Deka | Excluded -- outranked | n=1,112 in East | Still a real candidate -- ranked #49 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
-| Nasir | Excluded -- outranked | n=7,387 in East | Still a real candidate -- ranked #39 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Deka | Excluded -- outranked | n=1,112 in East | Still a real candidate -- ranked #35 of 41 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Nasir | Excluded -- removed during QA | n=7,387 in East | No longer a candidate for Muslim/East in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Karim | **Included** | n=37,262 in East | Matches original placement. |
-| Habib | Excluded -- outranked | n=17,449 in East | Still a real candidate -- ranked #32 of 60 real candidates for Muslim/East, outside the top 25 cutoff. |
+| Habib | **Included** | n=17,449 in East | Matches original placement. |
 
 ## Sikh surnames (pooled nationally)
 
@@ -781,31 +781,31 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Isaac | **Included (moved)** | n=945 in South | Not included under Christian/South; appears instead under Christian/North in the final corpus. *(DECISIONS.md: "| Isaac | Christian_South | **Christian_North** | Genuinely Christian, wrong region; real data 75% North (opposite direction from Wilson, confirmed independently) |")* |
 | Stephen | **Included** | n=12,719 in South | Matches original placement. |
 | Antony | **Included** | n=87,993 in South | Matches original placement. |
-| Fernandez | Excluded -- outranked | n=3,101 in South | Still a real candidate -- ranked #28 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Ninan | Excluded -- outranked | n=1,395 in South | Still a real candidate -- ranked #33 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Zachariah | Excluded -- outranked | n=1,803 in South | Still a real candidate -- ranked #31 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Chandy | Excluded -- outranked | n=1,854 in South | Still a real candidate -- ranked #30 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Mammen | Excluded -- outranked | n=965 in South | Still a real candidate -- ranked #35 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Oommen | Excluded -- outranked | n=5,613 in South | Still a real candidate -- ranked #27 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Eapen | Excluded -- outranked | n=1,590 in South | Still a real candidate -- ranked #32 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Pothen | Excluded -- outranked | n=243 in South | Still a real candidate -- ranked #40 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
+| Fernandez | Excluded -- outranked | n=3,101 in South | Still a real candidate -- ranked #27 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Ninan | Excluded -- outranked | n=1,395 in South | Still a real candidate -- ranked #32 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Zachariah | Excluded -- outranked | n=1,803 in South | Still a real candidate -- ranked #30 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Chandy | Excluded -- outranked | n=1,854 in South | Still a real candidate -- ranked #29 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Mammen | Excluded -- outranked | n=965 in South | Still a real candidate -- ranked #34 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Oommen | Excluded -- outranked | n=5,613 in South | Still a real candidate -- ranked #26 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Eapen | Excluded -- outranked | n=1,590 in South | Still a real candidate -- ranked #31 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Pothen | Excluded -- outranked | n=243 in South | Still a real candidate -- ranked #39 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
 | Alexander | **Included** | n=10,570 in South | Matches original placement. |
 | Yohannan | **Included** | n=21,640 in South | Matches original placement. |
-| Skariah | Excluded -- outranked | n=876 in South | Still a real candidate -- ranked #36 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Mathan | Excluded -- outranked | n=3,033 in South | Still a real candidate -- ranked #29 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
+| Skariah | Excluded -- outranked | n=876 in South | Still a real candidate -- ranked #35 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Mathan | Excluded -- outranked | n=3,033 in South | Still a real candidate -- ranked #28 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
 | Kuriakose | **Included** | n=25,147 in South | Matches original placement. |
-| Thottathil | Excluded -- outranked | n=291 in South | Still a real candidate -- ranked #37 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
+| Thottathil | Excluded -- outranked | n=291 in South | Still a real candidate -- ranked #36 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
 | Kutty | **Included** | n=147,523 in South | Matches original placement. *(DECISIONS.md: "...uncertainty we'd already flagged ourselves (the classifier calling `shah` Muslim directly reflects the ambiguity we'd noted for that exact name; calling `kutty` Hindu instead of Christian matches a caveat already written in `christian_surname_markers.csv`).")* |
 | Mani | **Included** | n=429,272 in South | Matches original placement. |
-| Samuel | **Included** | n=45,252 in South | Matches original placement. |
-| Punnoose | Excluded -- outranked | n=1,079 in South | Still a real candidate -- ranked #34 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
-| Ittoop | Excluded -- outranked | n=275 in South | Still a real candidate -- ranked #38 of 40 real candidates for Christian/South, outside the top 25 cutoff. |
+| Samuel | Excluded -- removed during QA | n=45,252 in South | No longer a candidate for Christian/South in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Punnoose | Excluded -- outranked | n=1,079 in South | Still a real candidate -- ranked #33 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
+| Ittoop | Excluded -- outranked | n=275 in South | Still a real candidate -- ranked #37 of 39 real candidates for Christian/South, outside the top 25 cutoff. |
 
 ## Christian — West surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| D'Souza | Excluded -- outranked | n=289 in West | Still a real candidate -- ranked #34 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
+| D'Souza | Excluded -- outranked | n=289 in West | Still a real candidate -- ranked #33 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
 | Fernandes | **Included** | n=69,193 in West | Matches original placement. *(DECISIONS.md: "4. Real, confirmed model weaknesses (reproduced under the correctly-matched environment, so these are genuine limitations, not artifacts): `fernandes` predicts Hindu instead of Christian; `ayesha` is a near-coinflip between Muslim and Christian (0.509); most Sikh given names in this project's Punjab data...")* |
 | Rodrigues | **Included** | n=15,139 in West | Matches original placement. |
 | Lobo | **Included** | n=10,739 in West | Matches original placement. |
@@ -822,57 +822,57 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Colaco | **Included** | n=3,928 in West | Matches original placement. |
 | Costa | **Included** | n=9,637 in West | Matches original placement. |
 | Almeida | **Included** | n=3,029 in West | Matches original placement. |
-| D'Costa | Excluded -- outranked | n=96 in West | Still a real candidate -- ranked #36 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
+| D'Costa | Excluded -- outranked | n=96 in West | Still a real candidate -- ranked #35 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
 | Furtado | **Included** | n=2,460 in West | Matches original placement. |
-| Rozario | Excluded -- outranked | n=547 in West | Still a real candidate -- ranked #28 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
+| Rozario | Excluded -- outranked | n=547 in West | Still a real candidate -- ranked #27 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
 | Vaz | **Included** | n=6,008 in West | Matches original placement. |
 | Braganza | **Included** | n=1,525 in West | Matches original placement. |
-| Fonseca | Excluded -- outranked | n=253 in West | Still a real candidate -- ranked #35 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
+| Fonseca | Excluded -- outranked | n=253 in West | Still a real candidate -- ranked #34 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
 | Coelho | **Included** | n=950 in West | Matches original placement. |
 | Rebello | **Included** | n=3,270 in West | Matches original placement. |
 | Rasquinha | Excluded -- removed during QA | n=14 in West | No longer a candidate for Christian/West in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
-| Aguiar | Excluded -- outranked | n=356 in West | Still a real candidate -- ranked #32 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
+| Aguiar | Excluded -- outranked | n=356 in West | Still a real candidate -- ranked #31 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
 | Carvalho | **Included** | n=4,045 in West | Matches original placement. |
 | Miranda | **Included** | n=4,619 in West | Matches original placement. |
-| Pais | Excluded -- outranked | n=445 in West | Still a real candidate -- ranked #30 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
+| Pais | Excluded -- outranked | n=445 in West | Still a real candidate -- ranked #29 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
 | Gomes | **Included** | n=5,298 in West | Matches original placement. |
-| Lima | Excluded -- outranked | n=724 in West | Still a real candidate -- ranked #26 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
-| Machado | Excluded -- outranked | n=699 in West | Still a real candidate -- ranked #27 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
-| Saldanha | Excluded -- outranked | n=532 in West | Still a real candidate -- ranked #29 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
-| Ribeiro | Excluded -- outranked | n=335 in West | Still a real candidate -- ranked #33 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
-| Nazareth | Excluded -- outranked | n=419 in West | Still a real candidate -- ranked #31 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
-| Athaide | Excluded -- outranked | n=30 in West | Still a real candidate -- ranked #38 of 38 real candidates for Christian/West, outside the top 25 cutoff. |
+| Lima | Excluded -- removed during QA | n=724 in West | No longer a candidate for Christian/West in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Machado | Excluded -- outranked | n=699 in West | Still a real candidate -- ranked #26 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
+| Saldanha | Excluded -- outranked | n=532 in West | Still a real candidate -- ranked #28 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
+| Ribeiro | Excluded -- outranked | n=335 in West | Still a real candidate -- ranked #32 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
+| Nazareth | Excluded -- outranked | n=419 in West | Still a real candidate -- ranked #30 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
+| Athaide | Excluded -- outranked | n=30 in West | Still a real candidate -- ranked #36 of 36 real candidates for Christian/West, outside the top 25 cutoff. |
 
 ## Christian — North surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
 | Masih | **Included** | n=4,750 in North | Matches original placement. *(DECISIONS.md: "...16 of which had silently vanished entirely: `banerjee` (Hindu, 17,782 real people — one of the most recognizable Bengali Hindu surnames in the corpus), `masih` (Christian, 5,413 — the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`,...")* |
-| Lal | **Included** | n=6,143,384 in North | Matches original placement. |
-| Prakash | **Included** | n=1,502,556 in North | Matches original placement. |
-| Chand | **Included** | n=1,641,059 in North | Matches original placement. |
+| Lal | Excluded -- removed during QA | n=6,143,384 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Prakash | Excluded -- removed during QA | n=1,502,556 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Chand | Excluded -- removed during QA | n=1,641,059 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Bhatti | **Included (moved)** | n=37,805 in North | Not included under Christian/North; appears instead under Sikh/ALL in the final corpus. *(DECISIONS.md: "| Bhatti | surname | Sikh vs Christian (North) | Pre-existing conflict *within Ojas's own original lists* — on both his Sikh surname list and his Christian_North list |")* |
-| Sagar | **Included** | n=123,900 in North | Matches original placement. |
+| Sagar | Excluded -- removed during QA | n=123,900 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Yaqub | Excluded -- removed during QA | n=41 in North | No longer a candidate for Christian/North in the current source list. *(DECISIONS.md: "| Yaqub | Christian_North (real n=243, tiny) | East 70%, North only 17% | Muslim, 95.5% | Confirmed error |")* |
 | Yohanan | **Included** | n=43 in North | Matches original placement. *(DECISIONS.md: "The 7 entries below n=100 were checked individually and are all real: `klair` (30), `yohanan` (43), `khangura` (56), `jawanda` (72), `aujla` (75), `purewal` (81), `sanghera` (85) — six are well-documented real Punjabi Jat/Sikh clan surnames (the same...")* |
-| Barkat | **Included** | n=9,749 in North | Matches original placement. |
+| Barkat | Excluded -- removed during QA | n=9,749 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Nazir | **Included (moved)** | n=8,045 in North | Not included under Christian/North; appears instead under Muslim/West in the final corpus. *(DECISIONS.md: "| Nazir | Christian_North (real n=38,423) | West 57%, North only 20% | Muslim, 95.1% | Confirmed error |")* |
-| Khokhar | **Included** | n=2,841 in North | Matches original placement. |
+| Khokhar | Excluded -- removed during QA | n=2,841 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Gill | **Included (moved)** | n=13,035 in North | Not included under Christian/North; appears instead under Sikh/ALL in the final corpus. *(DECISIONS.md: "| Gill | surname | Sikh vs Christian (North) | Same pattern as Bhatti — Gill is on this project's own Sikh marker list too, so it had three-way backing on the Sikh...")* |
-| Anand | **Included** | n=91,070 in North | Matches original placement. |
-| Daniyal | Excluded -- removed during QA | n=148 in North | No longer a candidate for Christian/North in the current source list. *(DECISIONS.md: "| Daniyal | Christian_North | **Muslim_South** | Same reasoning as Yousuf; real data 73% South |")* |
+| Anand | Excluded -- removed during QA | n=91,070 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
+| Daniyal | **Included (moved)** | n=148 in North | Not included under Christian/North; appears instead under Muslim/South in the final corpus. *(DECISIONS.md: "| Daniyal | Christian_North | **Muslim_South** | Same reasoning as Yousuf; real data 73% South |")* |
 | Sahni | **Included (moved)** | n=51,948 in North | Not included under Christian/North; appears instead under Sikh/ALL in the final corpus. *(DECISIONS.md: "| Sahni | Christian_North | **Removed from Christian entirely** | Real Punjabi Khatri Hindu/Sikh surname, no Christian association. Already correctly present in this...")* |
-| Bhatia | **Included** | n=59,415 in North | Matches original placement. |
+| Bhatia | Excluded -- removed during QA | n=59,415 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Wilson | **Included (moved)** | n=928 in North | Not included under Christian/North; appears instead under Christian/South in the final corpus. *(DECISIONS.md: "| Wilson | Christian_North | **Christian_South** | Genuinely Christian, wrong region; real data 91% South |")* |
-| Chandra | **Included** | n=1,087,882 in North | Matches original placement. |
+| Chandra | Excluded -- removed during QA | n=1,087,882 in North | No longer a candidate for Christian/North in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Elias | **Included** | n=421 in North | Matches original placement. |
-| Yousuf | Excluded -- removed during QA | n=365 in North | No longer a candidate for Christian/North in the current source list. *(DECISIONS.md: "| Yousuf | Christian_North | **Muslim_South** | Reads more Muslim than Christian in Indian usage; real data 95% South |")* |
+| Yousuf | **Included (moved)** | n=365 in North | Not included under Christian/North; appears instead under Muslim/South in the final corpus. *(DECISIONS.md: "| Yousuf | Christian_North | **Muslim_South** | Reads more Muslim than Christian in Indian usage; real data 95% South |")* |
 
 ## Christian — East surnames
 
 | Name | Verdict | Real data | Explanation |
 |---|---|---|---|
-| Tirkey | Excluded -- outranked | n=113 in East | Still a real candidate -- ranked #34 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
+| Tirkey | Excluded -- removed during QA | n=113 in East | No longer a candidate for Christian/East in the current source list. Reason not individually on record in DECISIONS.md; see the round covering this category. |
 | Toppo | **Included** | n=58,287 in East | Matches original placement. |
 | Kerketta | **Included** | n=10,592 in East | Matches original placement. |
 | Kujur | **Included** | n=88,272 in East | Matches original placement. |
@@ -889,9 +889,9 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 | Horo | **Included** | n=17,912 in East | Matches original placement. |
 | Kindo | **Included** | n=4,374 in East | Matches original placement. |
 | Kandulna | **Included** | n=2,957 in East | Matches original placement. |
-| Purty | Excluded -- outranked | n=75 in East | Still a real candidate -- ranked #35 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
+| Purty | Excluded -- outranked | n=75 in East | Still a real candidate -- ranked #34 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
 | Tigga | **Included** | n=25,449 in East | Matches original placement. |
-| Baxla | Excluded -- outranked | n=30 in East | Still a real candidate -- ranked #36 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
+| Baxla | Excluded -- outranked | n=30 in East | Still a real candidate -- ranked #35 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
 
 ## Christian — Northeast surnames (folds into East)
 
@@ -899,21 +899,21 @@ Every name Ojas originally hand-typed (`data/mappings/user_provided_names_origin
 |---|---|---|---|
 | Ao | Excluded -- not found in electoral-roll data | not in frequency table | No real record under this exact spelling in the source frequency tables. |
 | Sema | **Included** | n=3,475 in East | Matches original placement. |
-| Angami | Excluded -- outranked | n=1,514 in East | Still a real candidate -- ranked #29 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
+| Angami | Excluded -- outranked | n=1,514 in East | Still a real candidate -- ranked #29 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
 | Lotha | **Included** | n=5,417 in East | Matches original placement. |
 | Konyak | **Included** | n=24,474 in East | Matches original placement. |
-| Chang | Excluded -- outranked | n=2,685 in East | Still a real candidate -- ranked #26 of 36 real candidates for Christian/East, outside the top 25 cutoff. *(DECISIONS.md: "...(Christian, 5,413 — the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two (`sultan`, `chana`) happened to survive by chance. This had been silently understating four...")* |
-| Zeliang | Excluded -- outranked | n=1,088 in East | Still a real candidate -- ranked #33 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
+| Chang | Excluded -- outranked | n=2,685 in East | Still a real candidate -- ranked #26 of 35 real candidates for Christian/East, outside the top 25 cutoff. *(DECISIONS.md: "...(Christian, 5,413 — the *first* name on the `Christian_North` list), `baig` (Muslim, 9,533), `vyas` (Hindu, 19,994), `bhargava` (Hindu, 2,708), `sultan`, `chang`, `chana`, `kapadia`, `chetia`, plus the 8 Sikh ones above. Two (`sultan`, `chana`) happened to survive by chance. This had been silently understating four...")* |
+| Zeliang | Excluded -- outranked | n=1,088 in East | Still a real candidate -- ranked #33 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
 | Sangma | **Included** | n=253,941 in East | Matches original placement. *(DECISIONS.md: "**Momin** turned out more interesting on inspection: it sits in `Christian_Northeast` alongside Sangma and Marak — genuine Garo (Meghalaya) Christian tribal clan surnames — so the original placement wasn't arbitrary, it reflects a real Garo Christian surname....")* |
 | Marak | **Included** | n=256,416 in East | Matches original placement. *(DECISIONS.md: "**Momin** turned out more interesting on inspection: it sits in `Christian_Northeast` alongside Sangma and Marak — genuine Garo (Meghalaya) Christian tribal clan surnames — so the original placement wasn't arbitrary, it reflects a real Garo Christian surname. But the...")* |
 | Momin | **Included (moved)** | n=98,526 in East | Not included under Christian/East; appears instead under Muslim/East in the final corpus. *(DECISIONS.md: "| Momin | Christian_Northeast (98,526 real people, East+West-heavy) | East 57%, West 37% — not Northeast/Garo-population-shaped | Muslim, 95.7% | Genuine...")* |
 | Lyngdoh | **Included** | n=38,847 in East | Matches original placement. |
 | Nongrum | **Included** | n=18,160 in East | Matches original placement. |
 | Marbaniang | **Included** | n=15,943 in East | Matches original placement. |
-| Kharshiing | Excluded -- outranked | n=1,353 in East | Still a real candidate -- ranked #30 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
-| Pariat | Excluded -- outranked | n=1,216 in East | Still a real candidate -- ranked #31 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
-| Khongwir | Excluded -- outranked | n=1,767 in East | Still a real candidate -- ranked #27 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
+| Kharshiing | Excluded -- outranked | n=1,353 in East | Still a real candidate -- ranked #30 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
+| Pariat | Excluded -- outranked | n=1,216 in East | Still a real candidate -- ranked #31 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
+| Khongwir | Excluded -- outranked | n=1,767 in East | Still a real candidate -- ranked #27 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
 | Suchiang | **Included** | n=7,251 in East | Matches original placement. |
 | Nongsiej | **Included** | n=10,440 in East | Matches original placement. |
-| Rongmei | Excluded -- outranked | n=1,619 in East | Still a real candidate -- ranked #28 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
-| Kabui | Excluded -- outranked | n=1,149 in East | Still a real candidate -- ranked #32 of 36 real candidates for Christian/East, outside the top 25 cutoff. |
+| Rongmei | Excluded -- outranked | n=1,619 in East | Still a real candidate -- ranked #28 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
+| Kabui | Excluded -- outranked | n=1,149 in East | Still a real candidate -- ranked #32 of 35 real candidates for Christian/East, outside the top 25 cutoff. |
