@@ -28,7 +28,7 @@ inflates exactly the scores that were already wrongly high. Always
 re-check known error cases after applying this, never assume it helped.
 
 Run:
-    python src/prior_correct.py <input_full_probs.csv> <output.csv> [--target uniform|census]
+    python src/experiments/prior_correct.py <input_full_probs.csv> <output.csv> [--target uniform|census]
 """
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ import sys
 
 import pandas as pd
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 MAPPINGS_DIR = os.path.join(REPO_ROOT, "data", "mappings")
 
 RELIGIONS = ["Hindu", "Muslim", "Sikh", "Christian", "Jain", "Buddhist"]
@@ -79,7 +79,7 @@ def correct(df: pd.DataFrame, target: str) -> pd.DataFrame:
 
 def main() -> None:
     if len(sys.argv) < 3:
-        print("Usage: python src/prior_correct.py <input_full_probs.csv> <output.csv> [--target uniform|census]", file=sys.stderr)
+        print("Usage: python src/experiments/prior_correct.py <input_full_probs.csv> <output.csv> [--target uniform|census]", file=sys.stderr)
         sys.exit(1)
     in_path, out_path = sys.argv[1], sys.argv[2]
     target = "uniform"

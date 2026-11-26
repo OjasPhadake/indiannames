@@ -1,11 +1,11 @@
 """
 Builds an expanded name corpus (~100 first names + ~100 surnames per
 religion) for a downstream use case that needs volume over the tight
-~25/cell target in docs/PLAN.md's original design. Merges three sources
-per Ojas's explicit request ("best of all 3"):
+~25/cell target of the primary bank (name_bank.csv). Merges three
+sources:
 
-  1. Ojas's own hand-typed FIRST_NAME_BANK / REGION_SURNAME_MAP
-     (data/mappings/user_provided_names_raw.py).
+  1. The author's hand-typed FIRST_NAME_BANK / REGION_SURNAME_MAP
+     (data/mappings/author_hand_list.py).
   2. This project's hand-curated marker lists (data/mappings/*_markers.csv).
   3. The Chaturvedi classifier's predictions (statistically independent of
      both hand lists).
@@ -35,11 +35,11 @@ Two-pass because the classifier needs its own Python/sklearn environment
     deactivate  # or open a new shell back in .venv
     source .venv/bin/activate
     python src/expand_corpus.py finalize
-    # -> writes data/processed/name_bank_expanded.csv
+    # -> writes data/name_bank/name_bank_expanded.csv
 
 Lowered gates, explicit about what changed vs. the strict pipeline
 (src/phase3_religion_labeling.py, which is untouched by this script and
-remains the plan's primary, tighter-validated output):
+remains the primary, tighter-validated output):
 
   - Frequency floor: 30 (was 500 in Phase 2) -- still excludes single-
     or double-digit noise, but admits real regional/community names that
@@ -79,13 +79,12 @@ remains the plan's primary, tighter-validated output):
     docstring), and merging them pre-gender would corrupt that.
 
 See DECISIONS.md #5 for why this exists as a second output rather than
-replacing name_bank.csv, and CITATIONS.md for Ojas's list as a source.
+replacing name_bank.csv, and docs/CITATIONS.md for every source.
 """
 from __future__ import annotations
 
 import ast
 import os
-import re
 import sys
 
 import pandas as pd
@@ -96,6 +95,7 @@ from phase2_clean_filter import normalize_surname, transliteration_stem  # noqa:
 
 MAPPINGS_DIR = os.path.join(REPO_ROOT, "data", "mappings")
 PROCESSED_DIR = os.path.join(REPO_ROOT, "data", "processed")
+NAME_BANK_DIR = os.path.join(REPO_ROOT, "data", "name_bank")
 
 FREQ_FLOOR = 30
 GENDER_HIGH, GENDER_LOW = 0.6, 0.4
@@ -107,7 +107,7 @@ CLF_ONLY_THRESHOLD = None  # disabled -- see module docstring for why (real, rep
 TARGET_FIRSTNAME_PER_GENDER = 50
 TARGET_SURNAME_PER_REGION = 25   # Hindu/Muslim/Christian, x4 regions ~= 100
 TARGET_SIKH_SURNAME_POOLED = 100  # Sikh surnames stay pooled, not region-split
-                                   # (matches Ojas's own list structure -- Sikh
+                                   # (matches the hand list's structure -- Sikh
                                    # surnames concentrate too heavily in Punjab
                                    # for a 4-way regional split to make sense)
 
@@ -116,15 +116,15 @@ NORTHEAST_TO_EAST = {"Northeast": "East"}  # same fold as DECISIONS.md #1
 
 NAMES_TO_CLASSIFY_PATH = os.path.join(PROCESSED_DIR, "expand_corpus_names_to_classify.txt")
 EXTRA_PREDICTIONS_PATH = os.path.join(PROCESSED_DIR, "expand_corpus_predictions.csv")
-OUT_PATH = os.path.join(PROCESSED_DIR, "name_bank_expanded.csv")
+OUT_PATH = os.path.join(NAME_BANK_DIR, "name_bank_expanded.csv")
 
 
-def load_user_lists() -> tuple[dict, dict]:
+def load_author_lists() -> tuple[dict, dict]:
     """Returns (firstname_candidates, surname_candidates):
     firstname_candidates[(religion, gender)] = set of lowercase names
     surname_candidates[(religion, region_or_ALL)] = set of lowercase names
     """
-    src_path = os.path.join(MAPPINGS_DIR, "user_provided_names_raw.py")
+    src_path = os.path.join(MAPPINGS_DIR, "author_hand_list.py")
     with open(src_path) as f:
         tree = ast.parse(f.read())
     ns = {}
@@ -182,7 +182,7 @@ def all_candidate_names(fn_dicts: list[dict], sn_dicts: list[dict]) -> set[str]:
 
 
 def cmd_prepare() -> None:
-    user_fn, user_sn = load_user_lists()
+    user_fn, user_sn = load_author_lists()
     our_fn, our_sn = load_our_marker_lists()
 
     already_classified = set()
@@ -211,7 +211,7 @@ def load_combined_clf() -> pd.DataFrame:
     if os.path.exists(EXTRA_PREDICTIONS_PATH):
         parts.append(pd.read_csv(EXTRA_PREDICTIONS_PATH)[["name", "clf_predicted_religion", "clf_max_prob"]])
     if not parts:
-        raise RuntimeError(f"No classifier predictions found. Run the 'prepare' step and the classifier first.")
+        raise RuntimeError("No classifier predictions found. Run the 'prepare' step and the classifier first.")
     combined = pd.concat(parts, ignore_index=True)
     combined["name"] = combined["name"].str.lower()
     return combined.drop_duplicates(subset="name", keep="first")
@@ -290,7 +290,7 @@ def build_source_tags(name: str, religion: str, user_d: dict, our_d: dict, is_fi
     tags = []
     for key, names in user_d.items():
         if key[0] == religion and name in names:
-            tags.append("ojas_list")
+            tags.append("author_list")
             break
     for key, names in our_d.items():
         if key[0] == religion and name in names:
@@ -382,7 +382,7 @@ def select_surnames_region(religion: str, region: str, hand_names: set, sn_freq:
 
 
 def cmd_finalize() -> None:
-    user_fn, user_sn = load_user_lists()
+    user_fn, user_sn = load_author_lists()
     our_fn, our_sn = load_our_marker_lists()
 
     protected_surnames = set()

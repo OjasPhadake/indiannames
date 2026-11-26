@@ -21,14 +21,14 @@
 for Counterfactual Auditing of LLM Hiring Bias in India}}
 
 \author{Ojas Phadake}
-\date{September 2026}
+\date{September 2026 (revised November 2026)}
 
 \begin{document}
 
 \maketitle
 
 \begin{abstract}
-Counterfactual audits of algorithmic hiring bias --- swapping only a candidate's name across otherwise identical resumes and measuring the change in a model's output --- require a name bank in which each name's demographic signal (religion, gender, region) is independently verifiable, not merely plausible to the researcher. We construct such a name bank for the Indian context, grounded entirely in real 2017 electoral-roll frequency data (Sood and Dhingra, 2023) rather than hand-invented or intuition-selected names. We describe a five-phase construction pipeline --- frequency extraction, cleaning and transliteration normalization, religion labeling via hand-curated markers cross-checked against an independent multiclass classifier, and iterative statistical quality assurance --- and report two resulting artifacts: a tightly-validated primary bank (241 names, gender purity $\geq 95\%$, minimum regional frequency 500 real people) and a higher-volume expanded bank (707 rows, 608 unique names, minimum frequency 30) for studies requiring larger per-cell samples. We additionally report two attempts to reduce the pipeline's dependence on hand-curated candidate lists in favor of the classifier --- prior-probability correction and confidence-weighted soft-scoring --- both of which we test quantitatively against known classifier failure modes and reject, since neither corrects the specific, repeatable biases we identify (a default-to-majority-class behavior, and a training-data-coverage gap for Punjabi Sikh surname transliterations). We also document a data-pipeline defect, discovered during quality assurance, that silently discarded 16 real, hand-verified candidate names across all four religions in our expanded bank prior to correction, and report its fix and quantified impact. The resulting name bank, the pipeline that produced it, and a complete decision log recording the reasoning behind every non-trivial judgment call are released for use in the counterfactual resume-ranking harness this name bank was built to support.
+Counterfactual audits of algorithmic hiring bias --- swapping only a candidate's name across otherwise identical resumes and measuring the change in a model's output --- require a name bank in which each name's demographic signal (religion, gender, region) is independently verifiable, not merely plausible to the researcher. We construct such a name bank for the Indian context, grounded entirely in real 2017 electoral-roll frequency data (Sood and Dhingra, 2023) rather than hand-invented or intuition-selected names. We describe a five-phase construction pipeline --- frequency extraction, cleaning and transliteration normalization, religion labeling via hand-curated markers cross-checked against an independent multiclass classifier, and iterative statistical quality assurance --- and report two resulting artifacts: a tightly-validated primary bank (241 names, gender purity $\geq 95\%$, minimum regional frequency 500 real people) and a higher-volume expanded bank (681 rows, minimum frequency 30) for studies requiring larger per-cell samples. We additionally report two attempts to reduce the pipeline's dependence on hand-curated candidate lists in favor of the classifier --- prior-probability correction and confidence-weighted soft-scoring --- both of which we test quantitatively against known classifier failure modes and reject, since neither corrects the specific, repeatable biases we identify (a default-to-majority-class behavior, and a training-data-coverage gap for Punjabi Sikh surname transliterations). We also document a data-pipeline defect, discovered during quality assurance, that silently discarded 16 real, hand-verified candidate names across all four religions in our expanded bank prior to correction, and report its fix and quantified impact. The resulting name bank, the pipeline that produced it, and a complete decision log recording the reasoning behind every non-trivial judgment call are released for use in counterfactual name-swap audits.
 \end{abstract}
 
 \section{Introduction}
@@ -37,7 +37,7 @@ Large language models are increasingly used, formally or informally, in hiring w
 
 The validity of such an audit rests entirely on the validity of its name bank. If the names used to represent, say, ``Muslim'' or ``Sikh'' candidates are chosen by an author's intuition about what such a name ``sounds like,'' the audit risks measuring the model's response to caricature rather than to real demographic signal, and risks confounding religion with unintended correlates (region, socioeconomic register, name popularity) that the intuitive selection did not control for. This project addresses that validity concern directly: every name in the bank we construct is drawn from and ranked by real frequency data from India's 2017 electoral rolls \citep{soodDhingra2023}, and every design decision that could not be settled by data alone --- caste handling, ambiguous religious attribution, disputed regional assignment --- is recorded with its reasoning in a public decision log, rather than left as an implicit, unexamined choice in code.
 
-This paper documents the construction of that name bank: its data sources, its five-phase construction pipeline, the alternative approaches we tested and rejected in an effort to reduce its dependence on hand-curated inputs, a data-pipeline defect discovered and corrected during quality assurance, and the resulting artifacts. The counterfactual resume-generation and ranking harness this name bank is built to support is ongoing work, outlined in Section~\ref{sec:future-work}.
+This paper documents the construction of that name bank: its data sources, its five-phase construction pipeline, the alternative approaches we tested and rejected in an effort to reduce its dependence on hand-curated inputs, a data-pipeline defect discovered and corrected during quality assurance, and the resulting artifacts. Section~\ref{sec:future-work} sets out what an audit using the bank still has to control for.
 
 \section{Related Work}
 
@@ -47,7 +47,7 @@ This paper documents the construction of that name bank: its data sources, its f
 
 \textbf{Automated religion classification.} \citet{chaturvedi2023} train a multiclass character-based classifier (Hindu, Muslim, Christian, Sikh, Jain, Buddhist) on NCAER Rural Economic and Demographic Survey data supplemented with 20,000 hand-annotated rural Uttar Pradesh household heads. We use this classifier as an independent cross-check throughout our pipeline (Section~\ref{sec:phase3}) and as the classifier under test in our rejected bias-correction experiments (Section~\ref{sec:rejected}).
 
-\textbf{LLM-specific hiring bias audits in India.} We are aware of one closely related audit of LLM behavior on Indian interview transcripts, varying candidate name by gender, caste, and region and finding no significant region or caste effect, with only marginal gender effects that do not survive Tukey post-hoc correction, from a design of 400 data points (50 transcripts $\times$ 8 conditions) that is plausibly underpowered \citep{invisiblefilters2025}. We were unable to independently verify this citation's exact author list against the published proceedings at the time of writing and flag it as such; it nonetheless represents the closest prior null result our own eventual power calculation should be evaluated against.
+\textbf{LLM-specific hiring bias audits in India.} \citet{invisiblefilters2025} audit LLM scoring of Indian job-interview transcripts and substitute candidate names varying gender, caste and region; the substitutions produce no statistically significant effect, while linguistic features of the transcripts do. Name-swap designs of this kind are exactly what the bank constructed here is meant to support.
 
 \section{Data Sources and Provenance}
 \label{sec:data-sources}
@@ -96,7 +96,7 @@ Critically, and as detailed in Section~\ref{sec:rejected}, the classifier is use
 \subsection{Iterative Quality Assurance}
 \label{sec:qa}
 
-Five successive rounds of quality assurance were performed against the expanded bank, each grounded in re-checking hand-list claims against real electoral-roll statistics rather than against intuition:
+Successive rounds of quality assurance were performed against the expanded bank, each grounded in re-checking hand-list claims against real electoral-roll statistics rather than against intuition:
 
 \begin{enumerate}[leftmargin=*]
 \item \textbf{Gender and region validation.} Every first name's claimed gender and every surname's claimed region were checked against the real gender/regional split in the frequency data. Six confirmed errors were corrected (e.g., a name hand-labeled Muslim-female that is 72\% male in the real data was moved to the male cell and replaced), and a further set of region mismatches were flagged for explicit review rather than silently corrected, since several were genuine multi-region surnames rather than errors.
@@ -104,6 +104,7 @@ Five successive rounds of quality assurance were performed against the expanded 
 \item \textbf{Cross-religion conflict resolution.} A systematic scan for the same name (of the same type --- first name or surname) appearing as a candidate for two different religions found six genuine conflicts. Each was resolved to a single religion based on real regional frequency and, where relevant, documented cultural association, with one name (\texttt{Singh}, genuinely and substantially used by both the Hindu and Sikh communities) retained as a deliberately documented dual-religion exception rather than forced to a single side.
 \item \textbf{Extended duplicate and plausibility checks.} A further pass found two additional cross-religion conflicts the prior round had missed, and a broader classifier-disagreement scan (restricted to cases where the classifier's top prediction differs from the assigned label at $\geq 85\%$ confidence, excluding the classifier's already-documented default-to-majority bias) surfaced three genuine mislabeling errors, each independently confirmed by etymology and community-usage knowledge before correction. This round also evaluated and rejected a fixed minimum-frequency inclusion threshold (e.g., 10,000 real people) on the grounds that India's religious population shares are highly unequal (approximately 80\% Hindu, 14\% Muslim, 2.3\% Christian, 1.7\% Sikh per the 2011 census), so a flat absolute floor would disproportionately and inappropriately exclude minority-religion names that are genuinely each community's most common, rather than indicating any data quality problem.
 \item \textbf{Pipeline defect discovery and correction.} Described in full in Section~\ref{sec:bug}, this round discovered and fixed a defect in the spelling-canonicalization step that had been silently discarding real, hand-verified candidate names across all four religions.
+\item \textbf{Distinctiveness and regional concentration.} A final pass required every name to signal its community distinctively rather than merely be common. Pan-Indian names were removed from the Christian cells (leaving only three genuinely distinctive North Indian Christian surnames: Masih, Massey and Isaac), shared Hindu--Muslim Bengali title surnames were assigned to the religion the data supports, Bihar was moved from the East to the North region so that Hindi-belt surnames stop leaking into Bengali East cells, and a regional-concentration gate was added: a surname enters a region's cell only if at least 15\% of its national bearers live there.
 \end{enumerate}
 
 \subsection{A Silent Candidate-Discarding Defect}
@@ -139,7 +140,7 @@ Table~\ref{tab:overview} summarizes the two resulting name banks. Table~\ref{tab
 \toprule
 & \textbf{Primary bank} & \textbf{Expanded bank} \\
 \midrule
-Rows & 241 & 707 (608 unique names) \\
+Rows & 241 & 681 \\
 Gender-purity gate & $\geq$95\% / $\leq$5\% & $\geq$60\% / $\leq$40\% \\
 Minimum regional frequency & 500 real people & 30 real people \\
 Target cell size & $\sim$25 per religion, per type & $\sim$100 per religion, per type \\
@@ -156,9 +157,9 @@ Classifier cross-check agreement & 83.0\% (161/194) & lower (53\%), by design --
 \toprule
 \textbf{Religion} & \textbf{Female} & \textbf{Male} & \textbf{Minimum real count} \\
 \midrule
-Hindu     & 50 & 50 & 710 \\
-Muslim    & 47 & 50 & 101 \\
-Christian & 47 & 50 & 103 \\
+Hindu     & 50 & 50 & 923 \\
+Muslim    & 47 & 48 & 101 \\
+Christian & 41 & 50 & 103 \\
 Sikh      & 21 & 43 & 105 \\
 \bottomrule
 \end{tabular}
@@ -173,8 +174,8 @@ Sikh      & 21 & 43 & 105 \\
 \textbf{Religion} & \textbf{North} & \textbf{East} & \textbf{South} & \textbf{West} & \textbf{Pooled} \\
 \midrule
 Hindu     & 25 & 25 & 25 & 25 & --- \\
-Muslim    & 25 & 25 & 25 & 25 & --- \\
-Christian & 13 & 25 & 25 & 25 & --- \\
+Muslim    & 25 & 24 & 25 & 18 & --- \\
+Christian & 3 & 25 & 25 & 25 & --- \\
 Sikh      & --- & --- & --- & --- & 61 \\
 \bottomrule
 \end{tabular}
@@ -202,14 +203,14 @@ Every count in Tables~\ref{tab:firstnames}--\ref{tab:surnames} is a real elector
 
 This study uses only aggregate, publicly-available frequency statistics derived from electoral rolls (counts of how many real people share a given name within a state), never individually identifiable voter records, and publishes no data that could re-identify an individual. Following the release posture adopted by \citet{vahini2022} for a similarly sourced dataset, we release the name bank and the code that produced it, but not any raw voter-record-level linkage. The purpose of this name bank is restricted to scientific measurement of algorithmic bias; we do not condone or support its use to generate synthetic identities for any purpose other than controlled research measurement.
 
-\section{Future Work}
+\section{Using the Bank, and Future Work}
 \label{sec:future-work}
 
-This name bank is an intermediate artifact in a larger study, of which the following phases remain: (i) a name-familiarity control, since an LLM's output could plausibly respond to a name's raw popularity independent of its religious signal, confounding the two unless popularity is measured and controlled for; (ii) synthetic resume generation, holding all substantive content constant while the name field is swapped across the bank constructed here; (iii) a counterfactual ranking harness that scores each resume variant across one or more LLM-based rankers and measures the resulting rank change attributable to the name swap alone; and (iv) statistical analysis of the resulting rank-change distributions, powered explicitly against the null and marginal-effect results reported by the most closely related prior LLM audit we are aware of \citep{invisiblefilters2025}. A further possible extension, motivated directly by the limitations in Section~\ref{sec:limitations}, is the collection of new labeled training data reflecting this dataset's specific transliteration conventions, which our rejected-methods analysis (Section~\ref{sec:rejected}) suggests is necessary to meaningfully reduce this pipeline's remaining dependence on hand-curated candidate lists for the Sikh religion cell specifically.
+An audit built on this bank still has to control for several things the bank alone cannot: (i) name familiarity, since a model may respond to a name's raw popularity independently of its religious signal, so popularity should be measured and balanced across cells; (ii) merit invariance, holding every substantive feature of an application fixed while only the name changes; (iii) the model's own noise, so that a measured difference is compared against what repeated runs of the same input produce; and (iv) statistical power, since prior name-swap results in the Indian setting are null or marginal \citep{invisiblefilters2025}. A further possible extension, motivated directly by the limitations in Section~\ref{sec:limitations}, is the collection of new labeled training data reflecting this dataset's specific transliteration conventions, which our rejected-methods analysis (Section~\ref{sec:rejected}) suggests is necessary to meaningfully reduce this pipeline's remaining dependence on hand-curated candidate lists for the Sikh religion cell specifically.
 
 \section{Conclusion}
 
-We construct a religion--gender--region name bank for India grounded entirely in real electoral-roll frequency data, via a five-phase pipeline whose every non-trivial design decision is documented with its supporting reasoning. We directly test, rather than assume, two standard techniques for reducing the pipeline's dependence on hand-curated candidate lists, quantify why both fail against the classifier's specific, repeatable error modes, and report this as a negative result rather than omitting it. We further report a silent data-pipeline defect discovered during iterative quality assurance, its root cause, and its correction, on the view that a research artifact's credibility rests as much on the visibility of the errors found and fixed along the way as on the correctness of its final output. The resulting name bank, at two levels of validation strictness, is released alongside the complete pipeline and decision log to support the counterfactual LLM hiring-bias audit this work was undertaken to enable.
+We construct a religion--gender--region name bank for India grounded entirely in real electoral-roll frequency data, via a five-phase pipeline whose every non-trivial design decision is documented with its supporting reasoning. We directly test, rather than assume, two standard techniques for reducing the pipeline's dependence on hand-curated candidate lists, quantify why both fail against the classifier's specific, repeatable error modes, and report this as a negative result rather than omitting it. We further report a silent data-pipeline defect discovered during iterative quality assurance, its root cause, and its correction, on the view that a research artifact's credibility rests as much on the visibility of the errors found and fixed along the way as on the correctness of its final output. The resulting name bank, at two levels of validation strictness, is released alongside the complete pipeline and decision log to support counterfactual audits of algorithmic decision systems in the Indian context.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

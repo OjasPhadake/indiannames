@@ -1,9 +1,9 @@
 """
-Re-export data/processed/name_bank_expanded.csv (the flat, machine-built
+Re-export data/name_bank/name_bank_expanded.csv (the flat, machine-built
 corpus) into the same FIRST_NAME_BANK / REGION_SURNAME_MAP Python-dict shape
-Ojas's own original lists used, so it's a drop-in replacement for his code.
+the author's hand list uses, so it can be imported directly as Python.
 
-Run after any edit to data/mappings/user_provided_names_raw.py + a re-run of
+Run after any edit to data/mappings/author_hand_list.py + a re-run of
 `python src/expand_corpus.py prepare` and `finalize` -- this script only
 reads the finalized CSV, it does no selection logic of its own.
 
@@ -16,9 +16,9 @@ import os
 import pandas as pd
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-PROCESSED_DIR = os.path.join(REPO_ROOT, "data", "processed")
-IN_PATH = os.path.join(PROCESSED_DIR, "name_bank_expanded.csv")
-OUT_PATH = os.path.join(PROCESSED_DIR, "name_bank_expanded_dict_format.py")
+NAME_BANK_DIR = os.path.join(REPO_ROOT, "data", "name_bank")
+IN_PATH = os.path.join(NAME_BANK_DIR, "name_bank_expanded.csv")
+OUT_PATH = os.path.join(NAME_BANK_DIR, "name_bank_expanded_dict.py")
 
 RELIGION_ORDER = ["Hindu", "Muslim", "Christian", "Sikh"]
 REGION_ORDER = ["North", "East", "South", "West"]

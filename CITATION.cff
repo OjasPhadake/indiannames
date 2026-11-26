@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this name bank, please cite it as below."
+title: "A Religion-Gender-Region Name Bank for Counterfactual Auditing in India"
+abstract: >-
+  Indian first names and surnames labelled by religion (Hindu, Muslim, Christian, Sikh),
+  gender and region, every entry grounded in 2017 electoral-roll frequency data, with the
+  pipeline and a full decision log. Built for counterfactual name-swap audits of
+  algorithmic decision systems.
+type: dataset
+authors:
+  - family-names: Phadake
+    given-names: Ojas
+    affiliation: "Indian Institute of Technology Madras"
+repository-code: "https://github.com/OjasPhadake/indiannames"
+license:
+  - MIT
+  - CC-BY-4.0
+date-released: "2026-11-26"
+version: "1.0.0"
+keywords:
+  - fairness
+  - algorithmic auditing
+  - counterfactual evaluation
+  - names
+  - India

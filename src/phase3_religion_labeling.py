@@ -21,7 +21,7 @@ and is worth recording:
   - The actual trained weights turned out to be published all along, just
     not on GitHub: the paper's official CC0 replication data on Harvard
     Dataverse (DOI 10.7910/DVN/JOEVPN, its_all_in_the_name.zip, 1.4GB,
-    found by Ojas). That archive contains real model_multiclass_*.sav /
+    located after the Dataverse outage). That archive contains real model_multiclass_*.sav /
     vectorizer_multiclass_*.sav pairs for both an SVM and a
     LogisticRegression variant.
   - Those pickles were made with scikit-learn 0.22.2.post1 (SVM) and
@@ -51,7 +51,7 @@ and is worth recording:
 
 Net result: 83% agreement between the hand-curated marker lists and the
 classifier across the 194 name_bank candidates both could score. See
-DECISIONS.md #4 for the full writeup and CITATIONS.md for exact sources.
+docs/DECISIONS.md #4 for the full writeup and docs/CITATIONS.md for exact sources.
 
 Sikh cell: now included, first names + surnames both, now that naampy
 first names exist (Dataverse recovered 2026-09-06). The plan's own
@@ -74,11 +74,11 @@ marker list.
 
 pranaam (the appeler org's Muslim/non-Muslim binary classifier) is still
 not usable -- its HF-hosted weights aren't loadable by any released
-version of the package (see CITATIONS.md). Not attempted here; the
+version of the package (see docs/CITATIONS.md). Not attempted here; the
 Chaturvedi classifier's Muslim-vs-rest signal serves the same cross-check
 purpose in the meantime.
 
-See docs/PLAN.md Phase 3, DECISIONS.md #2 (caste held constant), #3 (hand
+See docs/DECISIONS.md #2 (caste held constant), #3 (hand
 validation deferred) and #4 (classifier situation, now resolved for
 Chaturvedi specifically).
 """
@@ -91,6 +91,7 @@ import pandas as pd
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROCESSED_DIR = os.path.join(REPO_ROOT, "data", "processed")
+NAME_BANK_DIR = os.path.join(REPO_ROOT, "data", "name_bank")
 MAPPINGS_DIR = os.path.join(REPO_ROOT, "data", "mappings")
 RAW_DIR = os.path.join(REPO_ROOT, "data", "raw")
 
@@ -267,7 +268,7 @@ def build_sikh_cell(surnames: pd.DataFrame) -> pd.DataFrame:
 
     # Given names: naampy raw, restricted to Punjab rows, per the plan's
     # explicit instruction to build this list "from naampy's Punjab table,
-    # top-ranked, then hand-check" (docs/PLAN.md Phase 3 step 3).
+    # top-ranked, then hand-check" (the original build plan).
     fn_markers = load_marker_list("sikh_firstname_markers.csv")
     naampy_raw = load_naampy_raw_filtered({"punjab"})
     fn_matched = naampy_raw[naampy_raw["first_name"].isin(fn_markers)].copy()
@@ -305,7 +306,7 @@ def main() -> None:
     print(f"  {len(christian)} names matched ({(christian['type'] == 'last').sum()} surnames, {(christian['type'] == 'first').sum()} first names)")
 
     if have_firstnames:
-        print("Building Sikh cell (Singh/Kaur surnames + Punjab-anchored given names, docs/PLAN.md Phase 3 step 3)...")
+        print("Building Sikh cell (Singh/Kaur surnames + Punjab-anchored given names)...")
         sikh = build_sikh_cell(surnames)
         print(f"  {len(sikh)} names matched ({(sikh['type'] == 'last').sum()} surnames, {(sikh['type'] == 'first').sum()} first names)")
         bank_parts = [muslim, hindu, christian, sikh]
@@ -345,7 +346,7 @@ def main() -> None:
 
     bank = bank[["name", "type", "gender", "religion", "region", "study", "n", "source", "clf_scores", "clf_agrees", "human_validated"]]
 
-    out_path = os.path.join(PROCESSED_DIR, "name_bank.csv")
+    out_path = os.path.join(NAME_BANK_DIR, "name_bank.csv")
     bank.to_csv(out_path, index=False)
     print(f"\nWrote {out_path} ({len(bank)} rows)")
     print(bank.groupby(["religion", "type", "study"]).size().to_string())

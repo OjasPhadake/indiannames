@@ -12,7 +12,7 @@ Uttar Pradesh,North,
 Rajasthan,North,
 Madhya Pradesh,North,Central Hindi-belt state grouped North on linguistic grounds; see DECISIONS.md #1
 Chhattisgarh,North,Central Hindi-belt state grouped North on linguistic grounds; see DECISIONS.md #1 -- most contestable assignment in this table
-Bihar,North,"Hindi-belt state -- moved East->North 2026-09-10 (Ojas's call) so the East bucket is Bengal/Odisha-only and Bihari Hindi-belt surnames (Yadav, Singh, Sharma, ...) stop leaking into the ""Bengali"" East cells. Jharkhand kept East -- its Chhotanagpur tribal-Christian surnames are culturally East, not Hindi-belt. See DECISIONS.md #14"
+Bihar,North,"Hindi-belt state -- moved East->North 2026-09-10 so the East bucket is Bengal/Odisha-only and Bihari Hindi-belt surnames (Yadav, Singh, Sharma,...) stop leaking into the ""Bengali"" East cells. Jharkhand kept East -- its Chhotanagpur tribal-Christian surnames are culturally East, not Hindi-belt. See DECISIONS.md #14"
 Jharkhand,East,
 West Bengal,East,
 Odisha,East,

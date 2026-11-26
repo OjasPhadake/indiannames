@@ -2,7 +2,7 @@
 Phase 2 -- clean and filter.
 
 Surnames only for now (naampy first names are still blocked on the Harvard
-Dataverse outage -- see data/PROVENANCE.md; this script picks up
+Dataverse outage -- see docs/PROVENANCE.md; this script picks up
 freq_firstnames.csv automatically once phase1 produces it).
 
 Real data-quality issues found by inspecting the top-40-per-region surnames
@@ -34,7 +34,7 @@ in freq_surnames.csv, which drove the rules below:
     decide -- consistent with Phase 3's mandatory hand-validation step
     rather than a silent automatic merge.
 
-See docs/PLAN.md Phase 2.
+See docs/DECISIONS.md for the design record.
 """
 from __future__ import annotations
 

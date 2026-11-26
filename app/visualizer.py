@@ -1,9 +1,9 @@
 """
-Interactive local explorer for data/processed/name_bank_expanded.csv.
+Interactive local explorer for data/name_bank/name_bank_expanded.csv.
 
 Every number shown is read straight from that CSV -- this app does no
 selection, ranking, or filtering logic of its own beyond what the user
-picks in the sidebar. See DECISIONS.md for how the underlying numbers
+picks in the sidebar. See docs/DECISIONS.md for how the underlying numbers
 were produced.
 
 Run: streamlit run app/visualizer.py
@@ -14,11 +14,10 @@ import os
 
 import pandas as pd
 import plotly.express as px
-import plotly.graph_objects as go
 import streamlit as st
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.path.join(REPO_ROOT, "data", "processed", "name_bank_expanded.csv")
+DATA_PATH = os.path.join(REPO_ROOT, "data", "name_bank", "name_bank_expanded.csv")
 
 RELIGION_COLORS = {
     "Hindu": "#e07a3d",
@@ -47,7 +46,7 @@ df_all = load_data()
 st.title("\U0001F1EE\U0001F1F3 Indian Name Bank Explorer")
 st.caption(
     "Every name here is a real 2017 electoral-roll count, ranked and filtered by religion, gender, and region. "
-    "See [DECISIONS.md](https://github.com/OjasPhadake/indiannames/blob/main/DECISIONS.md) for the full methodology."
+    "See [DECISIONS.md](https://github.com/OjasPhadake/indiannames/blob/main/docs/DECISIONS.md) for the full methodology."
 )
 
 with st.expander("What each field means (glossary)"):
@@ -62,8 +61,8 @@ with st.expander("What each field means (glossary)"):
         "nationally instead, since no single Sikh surname dominates one region the way common Hindu surnames do.\n"
         "- **Real count (n)** — the actual number of people with this name in the 2017 electoral rolls. "
         "Not a model score — a real population count.\n"
-        "- **Sources** — which hand-curated list(s) back this name: this project's own marker list, a "
-        "user-provided list, or both. More sources backing a name is a stronger confidence signal.\n"
+        "- **Sources** — which hand-curated list(s) back this name: this project's own marker list, "
+        "the author's own hand list, or both. More sources backing a name is a stronger confidence signal.\n"
         "- **Classifier says / Confidence** — an independent religion-classification model's own guess and "
         "how confident it was, used only as a cross-check on the assigned religion, never to decide it. "
         "See DECISIONS.md #4 for the classifier's documented blind spots (e.g. it defaults to \"Hindu\" "
@@ -93,7 +92,7 @@ sel_genders = st.sidebar.multiselect(
 regions_available = sorted(df_all.loc[df_all["type"] == "last", "region_display"].dropna().unique())
 sel_regions = st.sidebar.multiselect(
     "Region (surnames only)", regions_available, default=regions_available,
-    help="North / East / South / West cultural-origin bucket, or 'Pooled (national)' for Sikh surnames, which aren't split by region. See DECISIONS.md #1 and #14 for how states map to regions.",
+    help="North / East / South / West cultural-origin bucket, or 'Pooled (national)' for Sikh surnames, which aren't split by region. See docs/DECISIONS.md #1 for how states map to regions.",
 )
 
 st.sidebar.markdown("---")
@@ -141,7 +140,7 @@ agreement_filter = st.sidebar.selectbox(
 st.sidebar.markdown("---")
 min_sources = st.sidebar.select_slider(
     "Minimum independent hand-list sources backing the name", options=[0, 1, 2], value=0,
-    help="0 = classifier-only names allowed (there are none in this corpus by design); 1 = backed by one hand-curated list; 2 = independently backed by both this project's marker list and the user-provided list — the strongest confidence signal available.",
+    help="0 = classifier-only names allowed (there are none in this corpus by design); 1 = backed by one hand-curated list; 2 = independently backed by both this project's marker list and the author's hand list — the strongest confidence signal available.",
 )
 
 st.sidebar.markdown("---")
@@ -363,7 +362,7 @@ with tab_table:
 
 st.markdown("---")
 st.caption(
-    "Source: data/processed/name_bank_expanded.csv, built from 2017 Indian electoral-roll frequency data "
+    "Source: data/name_bank/name_bank_expanded.csv, built from 2017 Indian electoral-roll frequency data "
     "(Sood & Dhingra 2023). Full methodology, quality-assurance history, and known limitations: "
-    "DECISIONS.md and docs/paper/paper.pdf in this repository."
+    "docs/DECISIONS.md and docs/paper/paper.pdf in this repository."
 )

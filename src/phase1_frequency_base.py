@@ -11,7 +11,7 @@ naampy:  state, birth_year, first_name, n_female, n_male, n_third_gender
          run time -- naampy itself never bundles this table.
          AS OF 2026-09-05: dataverse.harvard.edu is returning 504 on every
          endpoint checked (not just this file), which looks like a service
-         outage rather than a dead link. Retry later; see PROVENANCE.md.
+         outage rather than a dead link. Retry later; see docs/PROVENANCE.md.
 
 instate: last_name + one proportion column per state + total_n
          instate's *installed* pip package (0.1.7) hardcodes a download URL
@@ -28,9 +28,9 @@ instate: last_name + one proportion column per state + total_n
          instate_unique_ln_state_prop_v2 table shipped in the old v2.0.0
          GitHub tag (same shape, same total_n sum) before switching to
          it -- this isn't new data, just a better-provenanced, non-Dataverse
-         host for the same table. See PROVENANCE.md and CITATIONS.md.
+         host for the same table. See docs/PROVENANCE.md and docs/CITATIONS.md.
 
-See docs/PLAN.md Phase 1 and DECISIONS.md #1 for the state->region mapping
+See docs/DECISIONS.md #1 for the state->region mapping
 rationale.
 """
 from __future__ import annotations
@@ -189,7 +189,7 @@ def main() -> None:
         print(
             f"SKIPPED first-name extraction: {e}\n"
             "Harvard Dataverse has been returning 504 on every endpoint as of "
-            "2026-09-05 (see PROVENANCE.md) -- this looks like a service outage, "
+            "2026-09-05 (see docs/PROVENANCE.md) -- this looks like a service outage, "
             "not a dead link. Re-run this script once it recovers; the surname "
             "table above is unaffected and already written.",
             file=sys.stderr,

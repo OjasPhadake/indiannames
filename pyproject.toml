@@ -1,0 +1,13 @@
+# Tool configuration only. The pipeline is a set of scripts, not an installable package;
+# dependencies live in requirements.txt, requirements-dev.txt and app/requirements.txt.
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+extend-exclude = ["data/mappings/*.py", "data/name_bank/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W"]
+ignore = ["E501", "E402"]

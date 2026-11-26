@@ -1,12 +1,12 @@
 """
 Soft-scoring: rank every candidate name by a blended score instead of a
-hard hand-list-or-nothing gate, per the design discussed with Ojas.
+hard hand-list-or-nothing gate.
 
     score(name, religion) = w_hand * hand_indicator + (1 - w_hand) * clf_prob
 
-hand_indicator is 1 if the name is on either hand list (ours or Ojas's)
+hand_indicator is 1 if the name is on either hand list (the marker lists or the author's hand list)
 for that religion, else 0. clf_prob is the classifier's RAW probability
-(NOT prior-corrected -- src/prior_correct.py's own test found correction
+(NOT prior-corrected -- src/experiments/prior_correct.py's own test found correction
 doesn't reliably help and can actively hurt, so there's no reason to
 inherit that risk here).
 
@@ -17,7 +17,7 @@ that broke the classifier-only and prior-correction experiments --
 verifying this actually did what it was supposed to is the point,
 not assuming it from the formula alone.
 
-Run: python src/soft_score.py [--w-hand 0.7]
+Run: python src/experiments/soft_score.py [--w-hand 0.7]
 """
 from __future__ import annotations
 
@@ -26,14 +26,15 @@ import sys
 
 import pandas as pd
 
-REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
 from expand_corpus import (  # noqa: E402
     FREQ_FLOOR, GENDER_HIGH, GENDER_LOW, REGIONS,
-    load_user_lists, load_our_marker_lists, load_freq_tables, build_canonical_map,
+    load_author_lists, load_our_marker_lists, load_freq_tables,
 )
 
 PROCESSED_DIR = os.path.join(REPO_ROOT, "data", "processed")
+EXPERIMENTS_DIR = os.path.join(REPO_ROOT, "data", "experiments")
 TARGET_FIRSTNAME_PER_GENDER = 50
 TARGET_SURNAME_PER_REGION = 25
 TARGET_SIKH_SURNAME_POOLED = 100
@@ -44,7 +45,7 @@ def load_all_clf_scores() -> pd.DataFrame:
     (not prior-corrected). Keeps the widest possible name coverage."""
     parts = []
     for fname in ["chaturvedi_predictions.csv", "expand_corpus_predictions.csv", "broad_pool_predictions.csv"]:
-        path = os.path.join(PROCESSED_DIR, fname)
+        path = os.path.join(EXPERIMENTS_DIR if fname.startswith("broad_pool") else PROCESSED_DIR, fname)
         if os.path.exists(path):
             df = pd.read_csv(path)[["name", "clf_predicted_religion", "clf_max_prob"]]
             parts.append(df)
@@ -83,7 +84,7 @@ def main() -> None:
         w_hand = float(sys.argv[sys.argv.index("--w-hand") + 1])
     print(f"Soft-scoring with w_hand={w_hand} (classifier weight={1-w_hand:.1f})")
 
-    user_fn, user_sn = load_user_lists()
+    user_fn, user_sn = load_author_lists()
     our_fn, our_sn = load_our_marker_lists()
     fn_freq, sn_freq = load_freq_tables()
     clf = load_all_clf_scores()
@@ -127,7 +128,7 @@ def main() -> None:
     rows.append(sel[["name", "type", "gender", "religion", "region", "n", "hand", "clf", "score"]])
 
     out = pd.concat(rows, ignore_index=True)
-    out_path = os.path.join(PROCESSED_DIR, f"soft_score_w{w_hand}.csv")
+    out_path = os.path.join(EXPERIMENTS_DIR, f"soft_score_w{w_hand}.csv")
     out.to_csv(out_path, index=False)
     print(f"\nWrote {out_path} ({len(out)} rows)")
 

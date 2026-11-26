@@ -1,6 +1,6 @@
 """
-Generates REVIEW_AUDIT.md -- for every name and surname currently in
-data/processed/name_bank_expanded.csv, two checks:
+Generates docs/reports/REVIEW_AUDIT.md -- for every name and surname currently in
+data/name_bank/name_bank_expanded.csv, two checks:
 
   1. Region (surnames only): is the surname actually concentrated in the
      region it's filed under? Shows the real regional breakdown and flags
@@ -20,13 +20,13 @@ import pandas as pd
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROCESSED = os.path.join(REPO_ROOT, "data", "processed")
-OUT = os.path.join(REPO_ROOT, "REVIEW_AUDIT.md")
+OUT = os.path.join(REPO_ROOT, "docs", "reports", "REVIEW_AUDIT.md")
 
 REGION_TOP_SHARE_WARN = 0.25
 
 
 def main() -> None:
-    df = pd.read_csv(os.path.join(PROCESSED, "name_bank_expanded.csv"))
+    df = pd.read_csv(os.path.join(REPO_ROOT, "data", "name_bank", "name_bank_expanded.csv"))
     df["name_l"] = df["name"].str.lower()
 
     sn = pd.read_csv(os.path.join(PROCESSED, "freq_surnames.csv"))

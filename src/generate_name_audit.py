@@ -1,19 +1,19 @@
 """
 Generates NAME_AUDIT.md -- a name-by-name, real-data-grounded verdict for
-every entry in Ojas's ORIGINAL hand-typed list
-(data/mappings/user_provided_names_original_v0.py, the pre-QA snapshot),
+every entry in the author's ORIGINAL hand-typed list
+(data/mappings/author_hand_list_v0.py, the pre-QA snapshot),
 explaining exactly why each name is present, moved, or absent from the
-final data/processed/name_bank_expanded.csv.
+final data/name_bank/name_bank_expanded.csv.
 
 Method, not opinion: for every name this script (a) computes its real
 national/regional frequency and gender split from the same canonicalized
 frequency tables src/expand_corpus.py itself ranks against, (b) recomputes
 that name's exact rank within its real candidate pool (by re-running
 expand_corpus.py's own selection functions with the target cutoff removed,
-so every name gets a rank even past the actual cutoff), and (c) searches
-DECISIONS.md for any sentence mentioning the name, quoting it verbatim
-when a specific documented decision exists (e.g. a confirmed QA fix)
-rather than re-deriving that reasoning from scratch.
+so every name gets a rank even past the actual cutoff), and (c) cites
+the docs/DECISIONS.md section(s) that mention the name, when a specific
+documented decision exists (e.g. a confirmed QA fix), rather than
+re-deriving that reasoning from scratch.
 
 Run: python src/generate_name_audit.py
 """
@@ -32,8 +32,8 @@ import expand_corpus as ec  # noqa: E402
 
 MAPPINGS_DIR = os.path.join(REPO_ROOT, "data", "mappings")
 PROCESSED_DIR = os.path.join(REPO_ROOT, "data", "processed")
-OUT_PATH = os.path.join(REPO_ROOT, "NAME_AUDIT.md")
-DECISIONS_PATH = os.path.join(REPO_ROOT, "DECISIONS.md")
+OUT_PATH = os.path.join(REPO_ROOT, "docs", "reports", "NAME_AUDIT.md")
+DECISIONS_PATH = os.path.join(REPO_ROOT, "docs", "DECISIONS.md")
 
 BIG_TARGET = 10_000_000  # effectively "no cutoff", so every candidate gets a rank
 
@@ -46,51 +46,37 @@ def load_dict_module(path: str) -> tuple[dict, dict]:
     return ns["FIRST_NAME_BANK"], ns["REGION_SURNAME_MAP"]
 
 
-def excerpt_around_match(text: str, match: re.Match, window: int = 160) -> str:
-    """A window of `text` centered on `match`, word-boundary-trimmed, with
-    ellipses marking where content was cut on either side."""
-    start = max(0, match.start() - window)
-    end = min(len(text), match.end() + window)
-    if start > 0:
-        start = text.find(" ", start) + 1 or start
-    if end < len(text):
-        last_space = text.rfind(" ", 0, end)
-        if last_space > match.end():
-            end = last_space
-    excerpt = text[start:end].strip()
-    prefix = "..." if start > 0 else ""
-    suffix = "..." if end < len(text) else ""
-    return f"{prefix}{excerpt}{suffix}"
-
-
-def decisions_mentions(name: str, decisions_text: str, max_lines: int = 2) -> list[str]:
-    """Lines in DECISIONS.md that mention `name` as a whole word, case-insensitive,
-    excerpted around the actual match (not just the start of a long line)."""
+def decisions_sections(name: str, decisions_text: str) -> list[str]:
+    """Numbers of the docs/DECISIONS.md sections ("## N. ...") whose text
+    mentions `name` as a whole word, case-insensitive, in document order."""
     pattern = re.compile(r"\b" + re.escape(name) + r"\b", re.IGNORECASE)
-    hits = []
+    hits, current = [], None
     for line in decisions_text.splitlines():
-        stripped = line.strip()
-        if not stripped or stripped.startswith("#"):
-            continue
-        m = pattern.search(stripped)
+        m = re.match(r"^## (\d+)\.", line)
         if m:
-            hits.append(excerpt_around_match(stripped, m))
-        if len(hits) >= max_lines:
-            break
+            current = m.group(1)
+            continue
+        if current and current not in hits and pattern.search(line):
+            hits.append(current)
     return hits
 
 
+def cite(name: str, decisions_text: str) -> str:
+    secs = decisions_sections(name, decisions_text)
+    return f" *(see DECISIONS.md {', '.join('#' + n for n in secs)})*" if secs else ""
+
+
 def main() -> None:
-    orig_fn, orig_sn = load_dict_module(os.path.join(MAPPINGS_DIR, "user_provided_names_original_v0.py"))
-    current_fn, current_sn = load_dict_module(os.path.join(MAPPINGS_DIR, "user_provided_names_raw.py"))
+    orig_fn, orig_sn = load_dict_module(os.path.join(MAPPINGS_DIR, "author_hand_list_v0.py"))
+    current_fn, current_sn = load_dict_module(os.path.join(MAPPINGS_DIR, "author_hand_list.py"))
 
     with open(DECISIONS_PATH) as f:
         decisions_text = f.read()
 
-    final = pd.read_csv(os.path.join(PROCESSED_DIR, "name_bank_expanded.csv"))
+    final = pd.read_csv(os.path.join(REPO_ROOT, "data", "name_bank", "name_bank_expanded.csv"))
     final["name"] = final["name"].str.lower()
 
-    user_fn, user_sn = ec.load_user_lists()
+    user_fn, user_sn = ec.load_author_lists()
     our_fn, our_sn = ec.load_our_marker_lists()
     protected = set()
     for d in (user_sn, our_sn):
@@ -154,19 +140,19 @@ def main() -> None:
     lines = []
     lines.append("# Name-by-Name Audit: Original List vs. Final Corpus\n")
     lines.append(
-        "Every name Ojas originally hand-typed "
-        "(`data/mappings/user_provided_names_original_v0.py`, the pre-QA snapshot), checked one by one "
-        "against real 2017 electoral-roll data and the final `data/processed/name_bank_expanded.csv`. "
+        "Every name in the author's original hand-typed list "
+        "(`data/mappings/author_hand_list_v0.py`, the pre-QA snapshot), checked one by one "
+        "against real 2017 electoral-roll data and the final `data/name_bank/name_bank_expanded.csv`. "
         "Generated by `src/generate_name_audit.py` -- rerun it after any pipeline change to keep this current.\n"
     )
     lines.append(
         "**How to read a verdict:**\n\n"
         "- **Included** -- the name is in the final corpus, in the religion/gender/region shown.\n"
-        "- **Included (moved)** -- in the final corpus, but under a different religion, gender, or region than originally typed; the real data or documented decision behind the move is quoted.\n"
+        "- **Included (moved)** -- in the final corpus, but under a different religion, gender, or region than originally typed; the real data or the decision-log section behind the move is cited.\n"
         "- **Excluded -- outranked** -- the name is a real, still-current candidate (clears every gate), but real frequency data ranks it below the cutoff for its cell; its exact rank and the cutoff are given.\n"
         "- **Excluded -- below floor** -- real national count is under 30, this project's noise floor.\n"
         "- **Excluded -- ambiguous gender** -- real gender split falls in the 40-60% band, excluded rather than forced into a bucket.\n"
-        "- **Excluded -- removed during QA** -- no longer a candidate at all in the current source list; the specific reason is quoted from `DECISIONS.md` where one is on record.\n"
+        "- **Excluded -- removed during QA** -- no longer a candidate at all in the current source list; the decision-log section recording the reason is cited where one exists.\n"
         "- **Excluded -- not found in electoral-roll data** -- this exact spelling has zero real records in the source frequency tables.\n"
     )
     lines.append("---\n")
@@ -187,8 +173,7 @@ def main() -> None:
             )
 
             final_hit = final[(final.name == name) & (final.type == "first")]
-            cited = decisions_mentions(raw_name, decisions_text)
-            cite_str = f" *(DECISIONS.md: \"{cited[0]}\")*" if cited else ""
+            cite_str = cite(raw_name, decisions_text)
 
             if len(final_hit) and religion in final_hit["religion"].values:
                 row = final_hit[final_hit.religion == religion].iloc[0]
@@ -270,8 +255,7 @@ def main() -> None:
                 )
 
             final_hit = final[(final.name == name) & (final.type == "last")]
-            cited = decisions_mentions(raw_name, decisions_text)
-            cite_str = f" *(DECISIONS.md: \"{cited[0]}\")*" if cited else ""
+            cite_str = cite(raw_name, decisions_text)
 
             in_target_cell = final_hit[(final_hit.religion == religion) & (final_hit.region == region)] if not pooled else final_hit[final_hit.religion == religion]
 
@@ -344,7 +328,9 @@ def main() -> None:
     tot_o, tot_i, tot_e = 0, 0, 0
     for section, total, inc, exc in summary_rows:
         summary.append(f"| {section} | {total} | {inc} | {exc} |")
-        tot_o += total; tot_i += inc; tot_e += exc
+        tot_o += total
+        tot_i += inc
+        tot_e += exc
     summary.append(f"| **Total** | **{tot_o}** | **{tot_i}** | **{tot_e}** |")
     summary.append("")
 

@@ -1,9 +1,9 @@
 """
-Verbatim snapshot of Ojas's ORIGINAL hand-typed name bank, exactly as first
-shared (2026-09-06), before any of the five QA rounds documented in
-DECISIONS.md #7-#11 touched it. Kept read-only, purely as a reference point
-so NAME_AUDIT.md's "included/excluded" verdicts are reproducible against a
-fixed baseline -- data/mappings/user_provided_names_raw.py is the live,
+Verbatim snapshot of the author's ORIGINAL hand-typed name bank, exactly as
+first written (2026-09-06), before any of the QA rounds documented in
+docs/DECISIONS.md #7-#14 touched it. Kept read-only, purely as a reference
+point so docs/reports/NAME_AUDIT.md's "included/excluded" verdicts are
+reproducible against a fixed baseline -- data/mappings/author_hand_list.py is the live,
 QA'd file actually used by src/expand_corpus.py; this file is not imported
 by any pipeline script.
 """

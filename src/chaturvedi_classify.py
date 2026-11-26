@@ -21,7 +21,7 @@ PPA steps):
     pip install numpy==1.19.5 scipy==1.5.4 scikit-learn==0.22.2.post1 pandas
 
 Model files cached at ~/.chaturvedi/models/ (not in this repo -- see
-CITATIONS.md for the source: Chaturvedi & Chaturvedi's official CC0
+docs/CITATIONS.md for the source: Chaturvedi & Chaturvedi's official CC0
 replication data, Harvard Dataverse DOI 10.7910/DVN/JOEVPN,
 its_all_in_the_name.zip, 1.4GB, only distributed as one zip -- there's no
 way to fetch just the models/ subfolder without the full download).

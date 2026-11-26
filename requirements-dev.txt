@@ -1,0 +1,5 @@
+# Tests, lint and the README figure. The committed name banks are all the tests need.
+pandas>=2.0
+matplotlib>=3.8
+pytest>=8.0
+ruff>=0.6
